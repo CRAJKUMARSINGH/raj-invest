@@ -19,7 +19,7 @@ export function ResultRegion() {
   const summary = waiting
     ? WAITING
     : copy
-      ? copy.headline
+      ? `${copy.headline} ${copy.remedy}`
       : `${units} units. Loss at stop ${format(sizing.lossAtStop)}.`;
 
   return (
@@ -51,6 +51,17 @@ export function ResultRegion() {
              value={sizing ? `${sizing.capitalUsedPct.toFixed(1)}%` : '—'} hint="§5" />
       </dl>
 
+      {/* Commit stays enabled through a skip: logging a skipped setup is a
+          real decision worth grading later. Only "waiting" disables it. */}
+      <button
+        type="button"
+        disabled={waiting}
+        onClick={() => void commitTrade()}
+        className="w-fit px-3 py-1 text-sm"
+      >
+        Log trade
+      </button>
+
       <RiskMeter />
 
       <footer className="mt-auto space-y-1">
@@ -81,4 +92,7 @@ function formatUnits(units: number, unitsMicro: number): string {
 }
 
 function stateOf(waiting: boolean, skip: string | null) {
-  if (waiting) r
+  if (waiting) return 'waiting';
+  if (skip) return 'skip';
+  return 'sized';
+}

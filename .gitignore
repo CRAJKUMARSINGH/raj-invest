@@ -13,12 +13,17 @@ out/
 .cache/
 .parcel-cache/
 coverage/
+.pnpm-store/
+.size-limit/
+bench-results/
+*.local
 
 # test artifacts
 playwright-report/
 test-results/
 blob-report/
 stryker-tmp/
+.stryker-tmp/
 
 # logs
 *.log
@@ -40,3 +45,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json

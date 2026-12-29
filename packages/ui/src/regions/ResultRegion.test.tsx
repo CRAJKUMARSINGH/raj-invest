@@ -61,7 +61,7 @@ describe('ResultRegion', () => {
 
   it('keeps commit enabled while skipped', async () => {
     const commit = vi.fn();
-    setTestState({ sizing: { ...sized, skip: 'rounds-to-zero' }, commit });
+    setTestState({ sizing: { ...sized, skip: 'rounds-to-zero' }, commitTrade: commit });
     render(<ResultRegion />);
     await userEvent.click(screen.getByRole('button', { name: /log/i }));
     expect(commit).toHaveBeenCalledOnce();

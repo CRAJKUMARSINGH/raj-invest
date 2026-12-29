@@ -138,4 +138,5 @@ export function useSweep() {
     spawning.current = false;
   });
 
-  return { cells, status, error, incomp
+  return { cells, status, error, incomplete, progress: cells.length, cancel, retry: start };
+}

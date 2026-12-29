@@ -12,11 +12,17 @@ export type BacktestWorkerResponse =
 
 const cancelled = new Set<string>();
 
-// Only attach inside a real worker scope — importing this module on the main
-// thread (or in node tests) must be side-effect free.
-if (typeof self !== 'undefined'
-    && typeof WorkerGlobalScope !== 'undefined'
-    && self instanceof WorkerGlobalScope) {
+// Only attach inside a real worker scope — `importScripts` exists on workers
+// and `window` does not. Importing this module on the main thread (or in
+// node tests) must be side-effect free.
+const g = globalThis as {
+  self?: unknown; window?: unknown; importScripts?: unknown;
+};
+const isWorker = typeof g.self !== 'undefined'
+  && typeof g.window === 'undefined'
+  && typeof g.importScripts === 'function';
+
+if (isWorker) {
   const scope = self as unknown as Worker;
   const post = (m: BacktestWorkerResponse) => scope.postMessage(m);
 
