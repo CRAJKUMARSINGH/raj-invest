@@ -1,0 +1,46 @@
+### CONTRIBUTING.md 
+```markdown
+# Contributing
+
+## The one rule
+
+**Math changes require a failing test first.** Every formula in `src/engine/`
+is pinned to a worked example from the source notes. If you change a formula,
+one of these must be true:
+
+1. The existing test was wrong (show the arithmetic in the PR body), or
+2. You are adding a new formula, which needs its own pinned example
+
+PRs that "tidy up" arithmetic without touching tests get sent back.
+
+## Setup
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Requires Node 22+ and pnpm 9+. The repo uses strict TypeScript, ESLint with
+`no-floating-promises`, and Prettier. `pnpm check` runs all of it.
+
+## Branch naming
+
+`feat/<slug>` · `fix/<slug>` · `math/<slug>` · `docs/<slug>` · `chore/<slug>`
+
+## Commits
+
+Conventional Commits. `math:` scope for anything under `src/engine/`.
+
+## Definition of done
+
+- [ ] Tests added or updated, all green
+- [ ] `pnpm check` clean (typecheck + lint + format + unit)
+- [ ] Decimal fixtures unchanged, or the change explained
+- [ ] A11y: keyboard path exercised, axe clean on touched screens
+- [ ] Docs updated if a formula, type, or screen changed
+
+## Reporting a math bug
+
+Include: the inputs, the number Riskwright produced, the number you expected,
+and the arithmetic that gets you there. Numbers beat prose.
+```

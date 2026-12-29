@@ -1,0 +1,243 @@
+### packages/engine/fixtures/notes.json 
+```json
+{
+  "meta": {
+    "schema": 1,
+    "source": "lecture notes pp. 1-8",
+    "unit": "minor",
+    "recorded": "2026-W02"
+  },
+  "fixtures": [
+    {
+      "name": "sizing.basic",
+      "group": "sizing",
+      "note": "p1 worked example",
+      "input": { "equity": 2500000, "riskFraction": 0.008, "entry": 5000, "stop": 4850,
+                 "costBps": 20, "unitScale": 1, "direction": "long", "target": 5450 },
+      "expect": { "riskBudget": 20000, "priceRisk": 150, "costPerUnit": 10,
+                  "lossPerUnit": 160, "units": 125, "unitsMicro": 125,
+                  "notional": 625000, "capitalUsedPct": 25, "rewardRisk": 2.75,
+                  "lossAtStop": 20000, "skip": null }
+    },
+    {
+      "name": "sizing.atrDerived",
+      "group": "sizing",
+      "note": "p2 stop from swing low minus half ATR, then sized",
+      "input": { "equity": 2500000, "riskFraction": 0.008, "entry": 10500, "stop": 9930,
+                 "costBps": 10, "unitScale": 1, "direction": "long" },
+      "expect": { "riskBudget": 20000, "priceRisk": 570, "costPerUnit": 11,
+                  "lossPerUnit": 581, "units": 34, "unitsMicro": 34,
+                  "notional": 357000, "capitalUsedPct": 14.28, "rewardRisk": null,
+                  "lossAtStop": 19754, "skip": null }
+    },
+    {
+      "name": "sizing.fractional",
+      "group": "sizing",
+      "note": "1e8 granularity, floor must land below budget",
+      "input": { "equity": 2500000, "riskFraction": 0.008, "entry": 6400000, "stop": 6300000,
+                 "costBps": 10, "unitScale": 100000000, "direction": "long" },
+      "expect": { "riskBudget": 20000, "priceRisk": 100000, "costPerUnit": 6400,
+                  "lossPerUnit": 106400, "units": 0.18796992, "unitsMicro": 18796992,
+                  "notional": 1203007, "capitalUsedPct": 48.12, "rewardRisk": null,
+                  "lossAtStop": 20000, "skip": null }
+    },
+    {
+      "name": "sizing.short",
+      "group": "sizing",
+      "note": "direction-agnostic via abs; target below entry",
+      "input": { "equity": 2500000, "riskFraction": 0.008, "entry": 5000, "stop": 5150,
+                 "costBps": 20, "unitScale": 1, "direction": "short", "target": 4700 },
+      "expect": { "riskBudget": 20000, "priceRisk": 150, "costPerUnit": 10,
+                  "lossPerUnit": 160, "units": 125, "unitsMicro": 125,
+                  "notional": 625000, "capitalUsedPct": 25, "rewardRisk": 1.8125,
+                  "lossAtStop": 20000, "skip": null }
+    },
+    {
+      "name": "sizing.thousandScale",
+      "group": "sizing",
+      "note": "1e3 granularity, inexact division must floor",
+      "input": { "equity": 2500000, "riskFraction": 0.0085, "entry": 5000, "stop": 4850,
+                 "costBps": 20, "unitScale": 1000, "direction": "long" },
+      "expect": { "riskBudget": 21250, "priceRisk": 150, "costPerUnit": 10,
+                  "lossPerUnit": 160, "units": 132.812, "unitsMicro": 132812,
+                  "notional": 664060, "capitalUsedPct": 26.56, "rewardRisk": null,
+                  "lossAtStop": 21250, "skip": null }
+    },
+    {
+      "name": "sizing.skipWrongSide",
+      "group": "sizing",
+      "note": "long with stop above entry",
+      "input": { "equity": 2500000, "riskFraction": 0.008, "entry": 5000, "stop": 5100,
+                 "costBps": 20, "unitScale": 1, "direction": "long" },
+      "expect": { "riskBudget": 20000, "priceRisk": 100, "costPerUnit": 10,
+                  "lossPerUnit": 110, "units": 0, "unitsMicro": 0, "notional": 0,
+                  "capitalUsedPct": 0, "rewardRisk": null, "lossAtStop": 0,
+                  "skip": "stop-wrong-side" }
+    },
+    {
+      "name": "sizing.skipEqual",
+      "group": "sizing",
+      "note": "stop on entry, both directions; must beat the wrong-side check",
+      "input": { "equity": 2500000, "riskFraction": 0.008, "entry": 5000, "stop": 5000,
+                 "costBps": 20, "unitScale": 1, "direction": "long" },
+      "expect": { "riskBudget": 20000, "priceRisk": 0, "costPerUnit": 10,
+                  "lossPerUnit": 10, "units": 0, "unitsMicro": 0, "notional": 0,
+                  "capitalUsedPct": 0, "rewardRisk": null, "lossAtStop": 0,
+                  "skip": "stop-equals-entry" }
+    },
+    {
+      "name": "sizing.skipRoundsToZero",
+      "group": "sizing",
+      "note": "budget smaller than one loss unit",
+      "input": { "equity": 1000, "riskFraction": 0.01, "entry": 5000, "stop": 4850,
+                 "costBps": 20, "unitScale": 1, "direction": "long" },
+      "expect": { "riskBudget": 10, "priceRisk": 150, "costPerUnit": 10,
+                  "lossPerUnit": 160, "units": 0, "unitsMicro": 0, "notional": 0,
+                  "capitalUsedPct": 0, "rewardRisk": null, "lossAtStop": 0,
+                  "skip": "rounds-to-zero" }
+    },
+    {
+      "name": "sizing.skipEmptyBudget",
+      "group": "sizing",
+      "note": "zero equity",
+      "input": { "equity": 0, "riskFraction": 0.008, "entry": 5000, "stop": 4850,
+                 "costBps": 20, "unitScale": 1, "direction": "long" },
+      "expect": { "riskBudget": 0, "priceRisk": 150, "costPerUnit": 10,
+                  "lossPerUnit": 160, "units": 0, "unitsMicro": 0, "notional": 0,
+                  "capitalUsedPct": 0, "rewardRisk": null, "lossAtStop": 0,
+                  "skip": "empty-budget" }
+    },
+
+    {
+      "name": "atr.derivedStop",
+      "group": "atr",
+      "note": "p2: swingLow 101.00 - 0.5 x ATR 3.40",
+      "input": { "atr": 340, "swing": 10100, "buffer": 0.5, "direction": "long" },
+      "expect": { "stop": 9930 }
+    },
+    {
+      "name": "atr.derivedStopShort",
+      "group": "atr",
+      "note": "p2 mirror: swingHigh + 0.5 x ATR",
+      "input": { "atr": 340, "swing": 11000, "buffer": 0.5, "direction": "short" },
+      "expect": { "stop": 11170 }
+    },
+    {
+      "name": "atr.trueRangeGap",
+      "group": "atr",
+      "note": "TR must take the gap, not the bar range",
+      "input": { "high": 10500, "low": 10100, "prevClose": 10800 },
+      "expect": { "tr": 700 }
+    },
+    {
+      "name": "atr.nullBeforeSeed",
+      "group": "atr",
+      "note": "13 bars, period 14",
+      "input": { "bars": 13, "period": 14 },
+      "expect": { "atr": null }
+    },
+
+    {
+      "name": "dd.recovery",
+      "group": "drawdown",
+      "note": "p3: 20% down needs 25% up",
+      "input": { "drawdown": 0.2 },
+      "expect": { "required": 0.25 }
+    },
+    {
+      "name": "dd.streak",
+      "group": "drawdown",
+      "note": "p3: 2% x 10 on 25,000.00",
+      "input": { "equity": 2500000, "fraction": 0.02, "losses": 10 },
+      "expect": { "ending": 2042682 }
+    },
+
+    {
+      "name": "ev.positive",
+      "group": "expectancy",
+      "note": "p4",
+      "input": { "winRate": 0.4, "winR": 2.5 },
+      "expect": { "ev": 0.4 }
+    },
+    {
+      "name": "ev.breakeven",
+      "group": "expectancy",
+      "note": "p4: L/(W+L)",
+      "input": { "winR": 2.5 },
+      "expect": { "breakeven": 0.2857142857142857 }
+    },
+    {
+      "name": "ev.trap",
+      "group": "expectancy",
+      "note": "p4: 80% strike rate still loses",
+      "input": { "winRate": 0.8, "winR": 0.2 },
+      "expect": { "ev": -0.04 }
+    },
+
+    {
+      "name": "portfolio.openRisk",
+      "group": "portfolio",
+      "note": "p5: two positions, 1.35% of 25,000.00",
+      "input": { "equity": 2500000, "positions": [
+        { "units": 125, "entry": 5000, "stop": 4850 },
+        { "units": 40,  "entry": 12000, "stop": 11500 } ] },
+      "expect": { "openRisk": 33750, "pct": 1.35 }
+    },
+    {
+      "name": "portfolio.uncorrelated",
+      "group": "portfolio",
+      "note": "p5: rho 0, 10% each at 10% vol",
+      "input": { "wa": 0.1, "sa": 0.1, "wb": 0.1, "sb": 0.1, "rho": 0 },
+      "expect": { "sigmaPct": 1.4142135623730951 }
+    },
+
+    {
+      "name": "exec.bookWalk",
+      "group": "execution",
+      "note": "p6: buy 150 through three levels",
+      "input": { "side": "buy", "qty": 150, "mid": 10000,
+                 "levels": [ { "price": 10010, "size": 50 },
+                             { "price": 10020, "size": 100 },
+                             { "price": 10040, "size": 200 } ] },
+      "expect": { "avgFill": 10020.6666666667, "fee": 75155, "costVsMid": 3100,
+                  "spreadBp": 20 }
+    },
+    {
+      "name": "exec.insufficient",
+      "group": "execution",
+      "note": "p6: throws, never silently partial",
+      "input": { "side": "buy", "qty": 500, "mid": 10000,
+                 "levels": [ { "price": 10010, "size": 50 } ] },
+      "expect": { "throws": "InsufficientLiquidity:450" }
+    },
+
+    {
+      "name": "exits.sample",
+      "group": "exits",
+      "note": "p7: 100 in, batches 50 @ 48 and 50 @ 56, stop 46",
+      "input": { "units": 100, "entry": 4600, "stop": 4600,
+                 "target": 5600, "batches": [ { "price": 4800, "units": 50 },
+                                              { "price": 5600, "units": 50 } ] },
+      "expect": { "planAR": 3, "planBR": 1.8, "failedRallyPaths": [-0.2, 1, 1.8] }
+    },
+
+    {
+      "name": "journal.audit",
+      "group": "journal",
+      "note": "p8: [400,-200,-100,300,-200,100] at 200 risk",
+      "input": { "netPnl": [40000, -20000, -10000, 30000, -20000, 10000],
+                 "dollarRisk": 20000 },
+      "expect": { "n": 6, "winRate": 0.5, "netR": 1.5, "profitFactor": 1.6,
+                  "maxDrawdownR": 1.5, "realizedR": [2, -1, -0.5, 1.5, -1, 0.5] }
+    },
+    {
+      "name": "journal.evWithoutBest",
+      "group": "journal",
+      "note": "p8: best trade removed, edge disappears",
+      "input": { "netPnl": [40000, -20000, -10000, 30000, -20000, 10000],
+                 "dollarRisk": 20000 },
+      "expect": { "evWithoutBestTrade": -0.1 }
+    }
+  ]
+}
+```

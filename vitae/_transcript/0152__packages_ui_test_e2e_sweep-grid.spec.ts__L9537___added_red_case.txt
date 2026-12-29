@@ -1,0 +1,11 @@
+### packages/ui/test/e2e/sweep-grid.spec.ts — added red case
+```ts
+test('Ctrl+Home and Ctrl+End reach the grid corners', async ({ page }) => {
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('Control+Home');
+  await expect(page.locator('#sweep-r0')).toHaveAttribute('aria-selected', 'true');
+  await page.keyboard.press('Control+End');
+  await expect(page.locator('#sweep-r24')).toHaveAttribute('aria-selected', 'true');
+});
+```

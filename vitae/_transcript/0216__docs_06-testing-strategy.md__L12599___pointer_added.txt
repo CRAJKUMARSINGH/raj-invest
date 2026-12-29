@@ -1,0 +1,8 @@
+### docs/06-testing-strategy.md — pointer added
+```markdown
+## Tags, shards, and quarantine
+
+See `docs/17-test-tags.md`. The tier list above is the *order of gates*; tags
+decide *where* a test runs. A tier-5 visual spec is `@visual`; a tier-6 E2E
+spec that needs real time is `@slow`. Both leave the PR path.
+```

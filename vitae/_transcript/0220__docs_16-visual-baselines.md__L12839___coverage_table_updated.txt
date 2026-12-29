@@ -1,0 +1,12 @@
+### docs/16-visual-baselines.md — coverage table updated
+```markdown
+| Surface | States |
+|---|---|
+| sweep | ready, focused, preview, none-clearing, computing, error, mobile |
+| guardrail | clear, breach, hysteresis, limit warning, mobile breach |
+| chart | chrome 1440, chrome 375, crosshair, unavailable + series signature |
+
+The chart uses masked chrome plus a pixel signature; see
+`18-chart-visual-strategy.md`. Signature files live beside the spec in
+`__signatures__/` and are regenerated with `UPDATE_SIGNATURES=1`.
+```

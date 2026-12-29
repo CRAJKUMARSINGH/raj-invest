@@ -1,0 +1,75 @@
+### packages/ui/src/sweep/useSweep.ts 
+```ts
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Cell } from '@vitae/engine';
+import { useStore } from '@vitae/store';
+import { isOutbound, type Outbound } from './guards';
+
+type Status = 'idle' | 'computing' | 'ready' | 'error';
+
+export function useSweep() {
+  const [cells, setCells] = useState<Cell[]>([]);
+  const [status, setStatus] = useState<Status>('idle');
+  const worker = useRef<Worker | null>(null);
+  const job = useRef(0);
+  const axes = useStore((s) => s.sweepAxes);
+  const winRate = useStore((s) => s.journalWinRate);
+
+  const progress = cells.length;
+
+  const onMessage = useCallback((e: MessageEvent) => {
+    const msg: unknown = e.data;
+    if (!isOutbound(msg) || msg.jobId !== job.current) return; // stale job: ignore
+    handle(msg, job.current);
+  }, []);
+
+  const handle = (msg: Outbound, id: number) => {
+    switch (msg.type) {
+      case 'sweep.cell':
+        setCells((prev) => (id === job.current ? [...prev, msg.cell] : prev));
+        break;
+      case 'sweep.progress':
+        break;
+      case 'sweep.done':
+        setStatus('ready');
+        break;
+      case 'sweep.cancelled':
+        if (id === job.current) setStatus('idle');
+        break;
+      case 'sweep.error':
+        setStatus('error');
+        break;
+    }
+  };
+
+  const start = useCallback(() => {
+    const w = new Worker(new URL('@vitae/engine/worker', import.meta.url), { type: 'module' });
+    worker.current?.terminate();
+    worker.current = w;
+    w.addEventListener('message', onMessage);
+    job.current += 1;
+    setCells([]);
+    setStatus('computing');
+    w.postMessage({ type: 'sweep.start', jobId: job.current, input: axes.input,
+                    stops: axes.stops, targets: axes.targets });
+  }, [axes, onMessage]);
+
+  const cancel = useCallback(() => {
+    const w = worker.current;
+    if (!w) return;
+    w.postMessage({ type: 'sweep.cancel', jobId: job.current });
+    job.current += 1; // anything still in flight is now stale
+    setStatus('idle');
+  }, []);
+
+  useEffect(() => {
+    start();
+    return () => {
+      worker.current?.terminate();
+      worker.current = null;
+    };
+  }, [start]);
+
+  return { cells, status, progress, cancel, retry: start };
+}
+```

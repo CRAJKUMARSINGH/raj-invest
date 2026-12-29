@@ -1,0 +1,31 @@
+### .github/ISSUE_TEMPLATE/feature.yml 
+```yaml
+name: Feature
+description: Propose a capability
+labels: ["feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What can't you do today?
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations: { required: true }
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which layer?
+      options: [engine (math), ui, data, docs, infra]
+    validations: { required: true }
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require a signal or prediction
+        - label: This works with no network
+```

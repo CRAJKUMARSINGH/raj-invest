@@ -1,0 +1,10 @@
+### .github/workflows/ci.yml — job added
+```yaml
+  quarantine:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - run: node scripts/quarantine-check.mjs
+```

@@ -1,0 +1,15 @@
+### stryker.config.mjs 
+```js
+/** @type {import('@stryker-mutator/api/core').PartialStrykerOptions} */
+export default {
+  mutate: ['src/**/*.ts', '!src/**/*.test.ts'],
+  testRunner: 'vitest',
+  reporters: ['clear-text', 'progress', 'html', 'dashboard'],
+  thresholds: { high: 95, low: 92, break: 92 },
+  timeoutMS: 12_000,
+  concurrency: 4,
+  incremental: true,
+  ignoreStatic: true,
+  vitest: { configFile: 'vitest.mutate.config.ts' },
+};
+```

@@ -1,0 +1,53 @@
+### docs/07-accessibility.md 
+```markdown
+# Accessibility
+
+Target: WCAG 2.2 AA. Non-negotiable, gated by axe in CI.
+
+## Numbers and inputs
+
+- Every `NumberField` has a `<label>` bound by `for`, plus a `aria-describedby`
+  pointing at its unit and provenance line
+- `inputmode="decimal"`, `autocomplete="off"`, `spellcheck="false"`
+- Parsing is lenient (accepts `1,23,456.78`, `123456.78`, `123456`) and reports
+  a live `aria-invalid` with a specific message, never a generic one
+- `tabular-nums` everywhere so digits don't jitter
+
+## Results
+
+The result region is `aria-live="polite"`, `role="status"`, and announces
+**one** sentence: units, risk, and skip reason if any. Not the whole table.
+
+## Skip and guardrail
+
+`SkipBanner` is `role="status"`. Guardrail breach is `role="alert"` — it fires
+once, not on every keystroke.
+
+## Keyboard
+
+Full path with no pointer: tab order follows visual order, the calculator is
+one `Ctrl+K` away, `Esc` closes panels, `Ctrl+Enter` logs the trade, focus
+returns to the invoking control on close, and the focus ring is 2px `--accent`
+with 2px offset and never removed.
+
+## Colour
+
+Every green/red pair also carries a sign or a word. Guardrail state has text,
+not just hue. Chart series are distinguished by dash pattern as well as colour.
+
+## Motion and zoom
+
+`prefers-reduced-motion` honoured. Layout survives 200% zoom and 320px width
+without horizontal scroll.
+
+## Testing
+
+- axe assertion in every E2E spec
+- Keyboard-only run per screen in the manual pass
+- VoiceOver on the sizing flow before v1.0 — the announcement is the test
+
+## Known gaps
+
+Charts are `role="img"` with a summary and a data-table fallback. The backtest
+result table is the fallback; it is not optional.
+```

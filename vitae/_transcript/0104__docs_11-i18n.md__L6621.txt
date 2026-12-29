@@ -1,0 +1,26 @@
+### docs/11-i18n.md 
+```markdown
+# Internationalisation
+
+Arithmetic is locale-free. Only formatting and parsing are localised, and only
+at the render edge.
+
+- `Intl.NumberFormat` in `ui/format.ts`; no `Intl` inside `engine/**` (lint rule)
+- Minor-unit exponent derives from currency: 2 default, 0 JPY, 8 crypto
+- Parser accepts both `,` and `.` separators, rejects ambiguous double
+  separators, reports which locale rule failed
+- `en-IN` lakh/crore grouping validated with a fixture matrix
+- Currency symbol is a suffix label, never baked into the number
+- All copy in `ui/copy/en.ts`; a missing key is a type error, not a blank
+
+## Adding a locale
+
+1. Copy `ui/copy/en.ts`, translate, keep keys identical
+2. Add the locale to the parser matrix fixture
+3. Screenshot every region at 375px in the new locale — German and Finnish
+   labels are the length test
+4. Confirm no computed value changed: `pnpm test:locale-diff`
+
+v1 ships `en` and `en-IN`. RTL is post-1.0 and needs a grid audit, not just a
+`dir` flip.
+```

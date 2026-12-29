@@ -1,0 +1,107 @@
+### packages/engine/test/properties/guardrail.prop.test.ts — red first
+```ts
+import { describe, expect, it } from 'vitest';
+import fc from 'fast-check';
+import { clearThreshold, evaluateGuardrail, HYSTERESIS_PP } from '../../src/guardrail';
+import { minor } from '../../src/money';
+
+/** Includes 0 — the value that used to divide by zero. */
+const hysteresis = () => fc.constantFrom(0, 0, 0.05, HYSTERESIS_PP, 0.5);
+
+describe('clearThreshold', () => {
+  it('is always at or below the limit', () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 500_000_000 }),
+        fc.double({ min: 0, max: 10, noNaN: true }),
+        hysteresis(),
+        (limit, limitPct, hp) => {
+          const t = clearThreshold(minor(limit), limitPct, hp);
+          expect(Number.isNaN(t)).toBe(false);
+          expect(t).toBeLessThanOrEqual(limit);
+          expect(t).toBeGreaterThanOrEqual(0);
+        },
+      ),
+      { numRuns: 5_000 },
+    );
+  });
+
+  it('equals the limit when hysteresis is zero', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 500_000_000 }),
+                  fc.double({ min: 0.1, max: 10, noNaN: true }), (limit, limitPct) => {
+        expect(clearThreshold(minor(limit), limitPct, 0)).toBe(limit);
+      }),
+      { numRuns: 5_000 },
+    );
+  });
+
+  it('equals the limit when the limit percentage is zero', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 0, max: 500_000_000 }), (limit) => {
+        expect(clearThreshold(minor(limit), 0, HYSTERESIS_PP)).toBe(limit);
+      }),
+      { numRuns: 5_000 },
+    );
+  });
+});
+
+describe('evaluateGuardrail at zero hysteresis', () => {
+  it('enters above the limit and clears at it, with no NaN', () => {
+    const equity = minor(2_500_000);
+    const limit = 50_000;
+    expect(evaluateGuardrail(minor(limit + 1), equity, 2, 0, false).breach).toBe(true);
+    expect(evaluateGuardrail(minor(limit), equity, 2, 0, true).breach).toBe(false);
+    expect(evaluateGuardrail(minor(limit), equity, 2, 0, false).breach).toBe(false);
+  });
+
+  it('never produces a NaN percentage at zero equity', () => {
+    const g = evaluateGuardrail(minor(100), minor(0), 2, HYSTERESIS_PP, false);
+    expect(Number.isNaN(g.pct)).toBe(false);
+    expect(g.pct).toBe(0);
+  });
+});
+
+describe('guardrail hysteresis', () => {
+  it('holds breach between the clear threshold and the limit', () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 100_000, max: 500_000_000 }),
+        fc.double({ min: 0.5, max: 10, noNaN: true }),
+        (equity, limitPct) => {
+          const limit = Math.round((equity * limitPct) / 100);
+          const t = clearThreshold(minor(limit), limitPct, HYSTERESIS_PP);
+          const between = minor(Math.min(limit, t + Math.floor((limit - t) / 2)));
+          expect(evaluateGuardrail(between, minor(equity), limitPct, HYSTERESIS_PP, true).breach)
+            .toBe(true);
+        },
+      ),
+      { numRuns: 5_000 },
+    );
+  });
+
+  it('clears at or below the threshold', () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 100_000, max: 500_000_000 }),
+        fc.double({ min: 0.5, max: 10, noNaN: true }),
+        (equity, limitPct) => {
+          const limit = Math.round((equity * limitPct) / 100);
+          const t = clearThreshold(minor(limit), limitPct, HYSTERESIS_PP);
+          expect(evaluateGuardrail(t, minor(equity), limitPct, HYSTERESIS_PP, true).breach)
+            .toBe(false);
+        },
+      ),
+      { numRuns: 5_000 },
+    );
+  });
+});
+```
+
+Red before the fix:
+
+```
+× clearThreshold is always at or below the limit      — ReferenceError: clearThreshold is not exported
+× evaluateGuardrail at zero hysteresis > enters …     — expected false to be true  (NaN > NaN)
+× guardrail hysteresis > clears at or below threshold — expected true to be false
+```

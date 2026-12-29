@@ -1,0 +1,34 @@
+### packages/engine/src/sweep.ts — validation added
+```ts
+import { minor, type Minor } from './money';
+import { SweepError } from './errors';
+
+export const MAX_CELLS = 100;
+
+export interface SweepRequest {
+  readonly entry: number;
+  readonly unitScale: number;
+  readonly costBps: number;
+  readonly direction: 'long' | 'short';
+  readonly winRate: number;
+  readonly stops: readonly number[];
+  readonly targets: readonly number[];
+}
+
+/** Throws a coded error before any work starts. */
+export function validateSweepRequest(r: SweepRequest): void {
+  if (!Number.isFinite(r.entry) || r.entry <= 0) throw new SweepError('bad-input');
+  if (!Number.isFinite(r.costBps) || r.costBps < 0 || r.costBps > 10_000)
+    throw new SweepError('bad-input');
+  if (!Number.isFinite(r.winRate) || r.winRate < 0 || r.winRate > 1)
+    throw new SweepError('bad-input');
+  if (r.direction !== 'long' && r.direction !== 'short') throw new SweepError('bad-input');
+  if (!Number.isInteger(r.unitScale) || r.unitScale <= 0) throw new SweepError('zero-scale');
+  if (r.stops.length === 0 || r.targets.length === 0) throw new SweepError('empty-axes');
+  if (r.stops.length * r.targets.length > MAX_CELLS) throw new SweepError('over-budget');
+
+  const side = r.direction === 'long' ? 1 : -1;
+  for (const s of r.stops) if (Math.sign(r.entry - s) !== side) throw new SweepError('bad-input');
+  for (const t of r.targets) if (Math.sign(t - r.entry) !== side) throw new SweepError('bad-input');
+}
+```

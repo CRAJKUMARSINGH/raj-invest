@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #0d1117;
+  --color-line: #30363d;
+  --color-muted: #8b949e;
+  --color-accent: #58a6ff;
+  --color-warn: #d29922;
+  --color-danger: #f85149;
+  --radius: 6px;
+  --z-overlay: 10;
+}
+
+:root {
+  color-scheme: dark;
+  --surface: #0d1117;
+  --line: #30363d;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  --warn: #d29922;
+  --danger: #f85149;
+  --radius: 6px;
+  --z-overlay: 10;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: var(--surface);
+  color: #e6edf3;
+  font-family: system-ui, sans-serif;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.font-num {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+input {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  padding: 2px 6px;
+}

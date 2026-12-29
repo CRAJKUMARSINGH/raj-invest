@@ -1,0 +1,33 @@
+### src/engine/journal.ts (replaces the close helpers)
+```ts
+import type { Audit, CloseLeg, Minor, Trade } from './types';
+import { evWithoutBestTrade } from './expectancy';
+import { minor } from './money';
+
+export function filledUnits(t: Pick<Trade, 'legs'>): number {
+  return t.legs.reduce((a, l) => a + l.units, 0);
+}
+
+export function remainingUnits(t: Pick<Trade, 'plannedUnits' | 'legs'>): number {
+  return t.plannedUnits - filledUnits(t);
+}
+
+export function isClosed(t: Pick<Trade, 'plannedUnits' | 'legs'>): boolean {
+  return remainingUnits(t) <= 0;
+}
+
+/** Net P&L of one leg, sign-aware, fee deducted. */
+export function legPnl(entry: Minor, direction: 'long' | 'short', leg: CloseLeg): Minor {
+  const sign = direction === 'long' ? 1 : -1;
+  return minor(Math.round((leg.price - entry) * sign * leg.units - leg.fee));
+}
+
+export function netPnl(t: Pick<Trade, 'plannedEntry' | 'direction' | 'legs'>): Minor {
+  return minor(t.legs.reduce((a, l) => a + legPnl(t.plannedEntry, t.direction, l), 0));
+}
+
+export function realizedR(t: Pick<Trade, 'plannedEntry' | 'direction' | 'legs' | 'dollarRisk'>): number {
+  if (t.dollarRisk <= 0 || t.legs.length === 0) return 0;
+  return netPnl(t) / t.dollarRisk;
+}
+```

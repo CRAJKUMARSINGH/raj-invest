@@ -1,0 +1,41 @@
+name: Quarantine a test
+description: Tag a flaky spec out of the suite, with an expiry
+title: "quarantine: "
+labels: ["quarantine", "test"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Quarantine expires in **5 working days**. After that the test is fixed
+        or deleted — there is no third state. Add the header from step 4 to the
+        spec in the same PR that links this issue.
+  - type: input
+    id: spec
+    attributes: { label: "Spec file and test name" }
+    validations: { required: true }
+  - type: dropdown
+    id: browsers
+    attributes:
+      label: Fails on
+      multiple: true
+      options: [chromium, webkit, mobile, all]
+    validations: { required: true }
+  - type: textarea
+    id: symptom
+    attributes:
+      label: Symptom
+      description: Link the run. Paste the assertion, not the whole log.
+    validations: { required: true }
+  - type: textarea
+    id: header
+    attributes:
+      label: Header to paste into the spec
+      value: |
+        /**
+         * @quarantine 2026-01-05 · #000
+         * <one line: what fails and where>
+         */
+  - type: input
+    id: owner
+    attributes: { label: "Owner" }
+    validations: { required: true }

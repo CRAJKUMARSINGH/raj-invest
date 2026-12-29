@@ -1,0 +1,15 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden replay > reproduces the committed result for the fixed series 1`] = `
+{
+  "avgR": -0.7749155049131555,
+  "bestR": 2.6481949641015268,
+  "maxDrawdownR": 13.9484790884368,
+  "meetsTradeFloor": true,
+  "netR": -13.9484790884368,
+  "profitFactor": 0.15956178663980608,
+  "signals": 26,
+  "taken": 18,
+  "winRate": 0.05555555555555555,
+}
+`;

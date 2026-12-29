@@ -1,0 +1,28 @@
+### docs/02c-sweep-grid.md — state table amendment
+```markdown
+## Error and timeout states
+
+| State | Trigger | Grid | Banner | Levels |
+|---|---|---|---|---|
+| computing | start | skeleton | progress | untouched |
+| stalled | 2s with no message | live, partial | "still working" | untouched |
+| timeout | 6s worker / 9s UI | partial, kept | timeout sentence, `role="alert"` | untouched |
+| error | coded rejection | partial, kept | code sentence, `role="alert"` | untouched |
+| cancelled | Esc | cleared | none | untouched |
+
+**Partial results are kept, not discarded.** A timeout after 18 cells is still
+18 useful cells; clearing them punishes the user for a slow machine. The
+banner says "partial" so the summary line is never read as complete.
+
+**Two watchdogs.** The worker's own 6s timer aborts the loop and reports
+`timeout`. The UI's 9s hard limit terminates the worker outright, because a
+worker can hang before its first yield and never reach its own timer. The UI
+timer is the one that guarantees a recoverable state.
+
+**Coded errors beat messages.** `bad-input`, `zero-scale`, `empty-axes`,
+`over-budget`, `timeout` — each maps to one sentence with a specific remedy.
+An uncoded throw is coerced to `bad-input` rather than surfacing a stack.
+
+**Levels are never touched by any failure path.** Applying happens only on
+`Enter` against a live cell.
+```

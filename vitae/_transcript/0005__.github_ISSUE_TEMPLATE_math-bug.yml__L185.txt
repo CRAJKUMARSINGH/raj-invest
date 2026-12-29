@@ -1,0 +1,37 @@
+### .github/ISSUE_TEMPLATE/math-bug.yml 
+```yaml
+name: Math bug
+description: A formula produces a wrong number
+labels: ["math", "bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Numbers beat prose. Fill every field.
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      placeholder: equity=2500000, risk=0.008, entry=123040, stop=120000
+    validations: { required: true }
+  - type: input
+    id: got
+    attributes:
+      label: What Riskwright produced
+    validations: { required: true }
+  - type: input
+    id: expected
+    attributes:
+      label: What it should produce
+    validations: { required: true }
+  - type: textarea
+    id: arithmetic
+    attributes:
+      label: Arithmetic
+      description: Show the steps. Reference the source note page if it has one.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+    validations: { required: true }
+```

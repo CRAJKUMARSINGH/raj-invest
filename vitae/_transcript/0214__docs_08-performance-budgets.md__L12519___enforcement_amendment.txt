@@ -1,0 +1,17 @@
+### docs/08-performance-budgets.md — enforcement amendment
+```markdown
+## Enforcement
+
+| Budget | Where | Cadence |
+|---|---|---|
+| size-limit | every PR (`perf` job) | hard fail |
+| Lighthouse | nightly | hard fail, auto-issue |
+| engine bench | nightly | hard fail, auto-issue |
+
+PRs fail on bundle size only — Lighthouse and the bench are too noisy under
+shared-runner contention to gate every PR, so they run nightly and open an
+issue instead of failing a build. A breach blocks the next feature train.
+
+Budgets are measured on the CI container with pinned throttling. A local
+Lighthouse run is indicative, never authoritative.
+```

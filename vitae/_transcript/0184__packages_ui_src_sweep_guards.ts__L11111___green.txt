@@ -1,0 +1,35 @@
+### packages/ui/src/sweep/guards.ts — green
+```ts
+export type Outbound =
+  | { type: 'sweep.cell'; jobId: number; index: number; cell: import('@vitae/engine').Cell }
+  | { type: 'sweep.progress'; jobId: number; done: number; total: number }
+  | { type: 'sweep.done'; jobId: number }
+  | { type: 'sweep.cancelled'; jobId: number }
+  | { type: 'sweep.timeout'; jobId: number }
+  | { type: 'sweep.error'; jobId: number; code: import('@vitae/engine').SweepErrorCode };
+
+const TYPES = new Set<Outbound['type']>([
+  'sweep.cell', 'sweep.progress', 'sweep.done',
+  'sweep.cancelled', 'sweep.timeout', 'sweep.error',
+]);
+
+const ERROR_CODES = new Set([
+  'bad-input', 'zero-scale', 'empty-axes', 'over-budget', 'timeout',
+]);
+
+export function isOutbound(v: unknown): v is Outbound {
+  if (typeof v !== 'object' || v === null) return false;
+  const m = v as Record<string, unknown>;
+  if (typeof m.type !== 'string' || !TYPES.has(m.type as Outbound['type'])) return false;
+  if (typeof m.jobId !== 'number') return false;
+
+  switch (m.type) {
+    case 'sweep.cell':
+      return typeof m.index === 'number' && typeof m.cell === 'object' && m.cell !== null;
+    case 'sweep.error':
+      return typeof m.code === 'string' && ERROR_CODES.has(m.code);
+    default:
+      return true;
+  }
+}
+```

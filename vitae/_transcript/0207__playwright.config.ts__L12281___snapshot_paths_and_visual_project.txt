@@ -1,0 +1,27 @@
+### playwright.config.ts — snapshot paths and visual project
+```ts
+  projects: [
+    { name: 'chromium', use: devices['Desktop Chrome'] },
+    { name: 'webkit', use: devices['Desktop Safari'] },
+    { name: 'mobile', use: devices['iPhone 13'] },
+    {
+      name: 'visual',
+      use: { ...devices['Desktop Chrome'], deviceScaleFactor: 1 },
+      testMatch: /visual\/.*\.spec\.ts/,
+    },
+  ],
+  snapshotPathTemplate:
+    '{testDir}/__screenshots__/{projectName}/{testFilePath}/{arg}{ext}',
+```
+
+Visual runs only on `visual` (baselines are single-browser by design; WebKit differences are caught by the functional suite, not by pixels).
+
+```json
+{
+  "scripts": {
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
+    "test:visual:report": "playwright show-report"
+  }
+}
+```

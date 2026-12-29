@@ -1,0 +1,10 @@
+### src/engine/types.ts (additions)
+```ts
+export interface CloseLeg {
+  readonly units: number;
+  readonly price: Minor;
+  readonly fee: Minor;
+  readonly at: number;
+  readonly reason: ExitReason;
+}
+```

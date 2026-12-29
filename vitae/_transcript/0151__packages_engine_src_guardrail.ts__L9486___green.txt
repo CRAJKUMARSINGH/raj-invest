@@ -1,0 +1,47 @@
+### packages/engine/src/guardrail.ts — green
+```ts
+import { minor, type Minor } from './money';
+
+export const DEFAULT_LIMIT_PCT = 2.0;
+export const HYSTERESIS_PP = 0.1;
+
+export interface Guardrail {
+  readonly openRisk: Minor;
+  readonly limit: Minor;
+  readonly pct: number;
+  readonly limitPct: number;
+  readonly headroom: Minor;
+  readonly breach: boolean;
+}
+
+/**
+ * The risk level a breached book must fall back to before it clears.
+ * Zero hysteresis and a zero limit percentage both collapse to the limit
+ * itself, so neither can produce NaN.
+ */
+export function clearThreshold(
+  limit: Minor, limitPct: number, hysteresisPp: number,
+): Minor {
+  if (limitPct <= 0 || hysteresisPp <= 0) return limit;
+  const band = Math.max(0, 1 - hysteresisPp / limitPct);
+  return minor(Math.max(0, Math.floor(limit * band)));
+}
+
+export function evaluateGuardrail(
+  openRisk: Minor,
+  equity: Minor,
+  limitPct: number,
+  hysteresisPp: number,
+  wasBreached: boolean,
+): Guardrail {
+  const limit = equity === 0 ? minor(0) : minor(Math.round((equity * limitPct) / 100));
+  const pct = equity === 0 ? 0 : (100 * openRisk) / equity;
+  const threshold = wasBreached ? clearThreshold(limit, limitPct, hysteresisPp) : limit;
+
+  return {
+    openRisk, limit, pct, limitPct,
+    headroom: minor(limit - openRisk),
+    breach: openRisk > threshold,
+  };
+}
+```

@@ -1,0 +1,81 @@
+### docs/01-architecture.md 
+```markdown
+# Architecture
+
+## Shape
+
+Three layers, one direction of dependency: **UI → store → engine**. The engine
+knows nothing about React, the DOM, or the network. It is pure functions over
+plain objects, so it can be tested, fuzzed, and replayed without a browser.
+
+```
+src/
+  engine/          # pure, no imports outside engine/ except a decimal helper
+    money.ts       # branded minor units, formatting, parsing
+    sizing.ts      # page 1
+    atr.ts         # page 2
+    drawdown.ts    # page 3
+    expectancy.ts  # page 4
+    portfolio.ts   # page 5
+    execution.ts   # page 6
+    exits.ts       # page 7
+    journal.ts     # page 8
+    worker.ts      # message boundary, no logic
+  store/           # zustand slices, one per screen concern
+  db/              # dexie schema + migrations
+  ui/              # screens and primitives
+  data/            # candle fetch via edge proxy, cache
+```
+
+## Why the engine is pure and separate
+
+1. **It is the product.** The UI is a shell around arithmetic that must be
+   right. Separation lets the math have a 95% line-coverage gate in CI.
+2. **Determinism.** Same inputs, same output, no clock, no random, no locale.
+3. **Portability.** The same modules run in a worker for backtests and inline
+   for single calculations, with no dual implementation.
+
+## Why a worker
+
+A 4-year sweep is 25 grid cells × N signals × 2 plans of bar replay. On the
+main thread that's a frozen tab. `worker.ts` takes a serialisable request,
+calls the engine, posts progress, returns serialisable results. No engine
+module ever touches `postMessage`.
+
+## Why integer minor units
+
+`0.1 + 0.2 !== 0.3` is a bug in a sizing table, not a curiosity. Every money
+value is a branded integer in minor units (paise, cents, satoshi). Prices carry
+a `unitScale` so fractional instruments (crypto) floor to 1e-8 instead of 1.
+Formatting to a locale happens at the render edge only.
+
+```ts
+// engine/money.ts
+export type Minor = number & { readonly __brand: 'Minor' };
+export const minor = (n: number): Minor => {
+  if (!Number.isSafeInteger(n)) throw new RangeError(`not a safe integer: ${n}`);
+  return n as Minor;
+};
+export const bpsOf = (notional: Minor, bps: number): Minor =>
+  minor(Math.round((notional * bps) / 10_000));
+```
+
+## Persistence
+
+Dexie over IndexedDB, three stores: `trades`, `snapshots`, `settings`. Schema
+versions are additive; a migration that drops data must ship a CSV escape
+hatch in the same PR.
+
+## Market data
+
+Candles come from an edge proxy (one route, cached, rate-limited) because
+browser CORS will not let us hit a data vendor directly. The proxy returns
+normalised candles and never sees the user's journal. If the proxy is down,
+the app still sizes trades — only the chart and backtest go dark.
+
+## Explicitly absent
+
+No SSR, no router-level data loaders, no global state library beyond zustand,
+no component library that isn't headless. The app is a single deployable static
+bundle and should stay one.
+```

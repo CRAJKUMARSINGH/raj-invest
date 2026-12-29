@@ -1,0 +1,128 @@
+### packages/ui/src/sweep/useSweep.ts — stall detection added
+```ts
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Cell } from '@vitae/engine';
+import { useStore } from '@vitae/store';
+import { isOutbound, type Outbound } from './guards';
+import type { SweepErrorCode } from '@vitae/engine';
+
+export const STALL_MS = 2_000;
+export const HARD_MS = 9_000;
+
+type Status = 'idle' | 'computing' | 'stalled' | 'ready' | 'error';
+
+export function useSweep() {
+  const [cells, setCells] = useState<Cell[]>([]);
+  const [status, setStatus] = useState<Status>('idle');
+  const [error, setError] = useState<SweepErrorCode | null>(null);
+  const [incomplete, setIncomplete] = useState(false);
+
+  const worker = useRef<Worker | null>(null);
+  const job = useRef(0);
+  const lastMessage = useRef(0);
+  const watchdog = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const axes = useStore((s) => s.sweepAxes);
+  const winRate = useStore((s) => s.journalWinRate);
+
+  const stopWatchdog = useCallback(() => {
+    if (watchdog.current !== null) clearInterval(watchdog.current);
+    watchdog.current = null;
+  }, []);
+
+  const startWatchdog = useCallback(() => {
+    stopWatchdog();
+    lastMessage.current = Date.now();
+    watchdog.current = setInterval(() => {
+      const idle = Date.now() - lastMessage.current;
+      if (idle > HARD_MS) {
+        worker.current?.terminate();
+        worker.current = null;
+        job.current += 1;
+        stopWatchdog();
+        setError('timeout');
+        setIncomplete(true);
+        setStatus('error');
+      } else if (idle > STALL_MS) {
+        setStatus((s) => (s === 'computing' ? 'stalled' : s));
+      }
+    }, 400);
+  }, [stopWatchdog]);
+
+  const fail = useCallback((code: SweepErrorCode) => {
+    setError(code);
+    setIncomplete(true);
+    setStatus('error');
+    stopWatchdog();
+  }, [stopWatchdog]);
+
+  const onMessage = useCallback((e: MessageEvent) => {
+    const msg: unknown = e.data;
+    if (!isOutbound(msg) || msg.jobId !== job.current) return;
+    lastMessage.current = Date.now();
+    handle(msg);
+  }, []);
+
+  const handle = (msg: Outbound) => {
+    switch (msg.type) {
+      case 'sweep.cell':
+        setStatus((s) => (s === 'stalled' ? 'computing' : s));
+        setCells((prev) => [...prev, msg.cell]);
+        break;
+      case 'sweep.done':
+        stopWatchdog();
+        setStatus('ready');
+        break;
+      case 'sweep.cancelled':
+        stopWatchdog();
+        setStatus('idle');
+        break;
+      case 'sweep.timeout':
+        fail('timeout');
+        break;
+      case 'sweep.error':
+        fail(msg.code);
+        break;
+    }
+  };
+
+  const start = useCallback(() => {
+    if (status === 'computing' && worker.current) return;
+    worker.current?.terminate();
+    const w = new Worker(new URL('@vitae/engine/worker', import.meta.url), { type: 'module' });
+    worker.current = w;
+    w.addEventListener('message', onMessage);
+
+    job.current += 1;
+    setCells([]);
+    setError(null);
+    setIncomplete(false);
+    setStatus('computing');
+    startWatchdog();
+
+    w.postMessage({
+      type: 'sweep.start',
+      jobId: job.current,
+      request: {
+        entry: axes.input.entry, unitScale: axes.input.unitScale,
+        costBps: axes.input.costBps, direction: axes.input.direction,
+        winRate, stops: axes.stops, targets: axes.targets,
+      },
+    });
+  }, [axes, winRate, onMessage, startWatchdog, status]);
+
+  const cancel = useCallback(() => {
+    worker.current?.postMessage({ type: 'sweep.cancel', jobId: job.current });
+    job.current += 1;
+    stopWatchdog();
+    setStatus('idle');
+  }, [stopWatchdog]);
+
+  useEffect(() => {
+    start();
+    return () => { stopWatchdog(); worker.current?.terminate(); worker.current = null; };
+  }, [start, stopWatchdog]);
+
+  return { cells, status, error, incomplete, progress: cells.length, cancel, retry: start };
+}
+```

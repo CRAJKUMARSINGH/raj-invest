@@ -1,0 +1,7 @@
+### CODEOWNERS — added lines
+```markdown
+# The baseline is a reviewed artifact, not a build output
+/packages/engine/mutation-baseline.json   @vitae/core @vitae/math
+/scripts/mutation-baseline-write.mjs      @vitae/core
+/scripts/mutation-baseline-diff.mjs       @vitae/core
+```

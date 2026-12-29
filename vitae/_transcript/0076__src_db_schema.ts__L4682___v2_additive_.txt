@@ -1,0 +1,10 @@
+### src/db/schema.ts (v2, additive)
+```ts
+this.version(2)
+  .stores({ trades: 'id, openedAt, symbol, closedAt' })
+  .upgrade(async (tx) => {
+    await tx.table('trades').toCollection().modify((row: { legs?: unknown }) => {
+      if (!Array.isArray(row.legs)) row.legs = [];
+    });
+  });
+```

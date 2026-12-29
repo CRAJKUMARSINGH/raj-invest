@@ -1,0 +1,16 @@
+### docs/17-test-tags.md — rules tightened
+```markdown
+## Quarantine expiry
+
+The checker (`scripts/quarantine-check.mjs`) fails CI when:
+
+- a header is missing its date, issue number, or a reason under 8 characters
+- a date is in the future
+- a quarantine is older than **5 working days**
+
+Working days, not calendar days, so a Friday tag gets a fair week. Expired
+tests fail the build; there is no grace period and no "extend" action — you fix
+it or you delete it.
+
+Run locally: `node scripts/quarantine-check.mjs`.
+```

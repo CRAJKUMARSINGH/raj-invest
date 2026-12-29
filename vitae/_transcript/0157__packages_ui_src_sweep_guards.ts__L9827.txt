@@ -1,0 +1,23 @@
+### packages/ui/src/sweep/guards.ts 
+```ts
+export type Outbound =
+  | { type: 'sweep.cell'; jobId: number; index: number; cell: import('@vitae/engine').Cell }
+  | { type: 'sweep.progress'; jobId: number; done: number; total: number }
+  | { type: 'sweep.done'; jobId: number }
+  | { type: 'sweep.cancelled'; jobId: number }
+  | { type: 'sweep.error'; jobId: number; name: string };
+
+const TYPES = new Set(['sweep.cell', 'sweep.progress', 'sweep.done',
+                       'sweep.cancelled', 'sweep.error']);
+
+export function isOutbound(v: unknown): v is Outbound {
+  if (typeof v !== 'object' || v === null) return false;
+  const m = v as Record<string, unknown>;
+  if (typeof m.type !== 'string' || !TYPES.has(m.type)) return false;
+  if (typeof m.jobId !== 'number') return false;
+  if (m.type === 'sweep.cell') {
+    return typeof m.index === 'number' && typeof m.cell === 'object' && m.cell !== null;
+  }
+  return true;
+}
+```

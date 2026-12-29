@@ -1,0 +1,43 @@
+{
+  "name": "vitae",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @vitae/web dev",
+    "build": "turbo run build",
+    "preview": "pnpm --filter @vitae/web preview",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:engine": "pnpm --filter @vitae/engine test",
+    "test:ui": "pnpm --filter @vitae/ui test",
+    "test:e2e": "playwright test --grep-invert @slow",
+    "test:e2e:slow": "playwright test --grep @slow --project=chromium",
+    "test:e2e:shard": "playwright test --shard",
+    "test:visual": "playwright test --grep @visual",
+    "e2e:report": "playwright merge-reports --reporter html ./blob-report",
+    "fixture:hash": "node scripts/fixture-hash.mjs",
+    "fixture:check": "node scripts/fixture-hash.mjs --check",
+    "fixture:guard": "node scripts/fixture-guard.mjs",
+    "mutation": "stryker run --reporters json,clear-text,progress",
+    "mutation:budget": "node scripts/mutation-budget.mjs",
+    "size": "size-limit",
+    "lint": "eslint .",
+    "lint:boundaries": "node scripts/check-boundaries.mjs",
+    "lint:purity": "node scripts/lint-purity.mjs",
+    "verify": "pnpm typecheck && pnpm lint && pnpm lint:boundaries && pnpm fixture:check && pnpm test:engine && pnpm test:ui && pnpm size"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@size-limit/preset-app": "^11.1.0",
+    "eslint": "^9.0.0",
+    "size-limit": "^11.1.0",
+    "turbo": "^2.3.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0"
+  }
+}

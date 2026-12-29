@@ -1,0 +1,66 @@
+### src/store/journal.ts (replaces `closeTrade`)
+```ts
+import { walkBook } from '../engine/execution';
+import { filledUnits, isClosed, netPnl, realizedR, remainingUnits } from '../engine/journal';
+import type { BookLevel, CloseLeg, ExitReason, Minor, Trade } from '../engine/types';
+
+// inside the store:
+
+  closeTrade: async (id, units, price, reason, feeBps = 0, book) => {
+    const current = get().trades.find((t) => t.id === id);
+    if (!current) throw new Error(`unknown trade ${id}`);
+    if (isClosed(current)) throw new Error('trade already closed');
+
+    const remaining = remainingUnits(current);
+    if (units <= 0) throw new Error('units must be > 0');
+    if (units > remaining) throw new Error(`only ${remaining} units remain`);
+
+    const levels: readonly BookLevel[] = book ?? [{ price, size: units }];
+    const fill = walkBook(units, levels, feeBps);
+
+    const leg: CloseLeg = {
+      units,
+      price: minor(Math.round(fill.avgFill)),
+      fee: fill.fee,
+      at: Date.now(),
+      reason,
+    };
+    const legs = [...current.legs, leg];
+    const closed = filledUnits({ legs }) >= current.plannedUnits;
+
+    const next: Trade = {
+      ...current,
+      legs,
+      closedAt: closed ? Date.now() : null,
+      netPnl: closed ? netPnl({ ...current, legs }) : null,
+      exitReason: closed ? reason : current.exitReason,
+    };
+
+    await putTrade(next);
+    set((s) => ({ trades: s.trades.map((t) => (t.id === id ? next : t)) }));
+  },
+```
+
+Signature in the interface:
+
+```ts
+  closeTrade: (
+    id: string,
+    units: number,
+    price: Minor,
+    reason: ExitReason,
+    feeBps?: number,
+    book?: readonly BookLevel[],
+  ) => Promise<void>;
+```
+
+`selectOpenRisk` must now use `remainingUnits`:
+
+```ts
+export const selectOpenRisk = (s: { trades: readonly Trade[] }): Minor =>
+  minor(
+    s.trades
+      .filter((t) => !isClosed(t))
+      .reduce((sum, t) => sum + Math.abs(remainingUnits(t) * (t.plannedEntry - t.plannedStop)), 0),
+  );
+```

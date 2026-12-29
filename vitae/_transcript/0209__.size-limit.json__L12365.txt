@@ -1,0 +1,29 @@
+### .size-limit.json 
+```json
+[
+  {
+    "name": "initial route",
+    "path": "dist/assets/index-*.js",
+    "limit": "120 kB",
+    "gzip": true
+  },
+  {
+    "name": "chart chunk",
+    "path": "dist/assets/chart-*.js",
+    "limit": "180 kB",
+    "gzip": true
+  },
+  {
+    "name": "sweep + backtest chunk",
+    "path": "dist/assets/sweep-*.js",
+    "limit": "180 kB",
+    "gzip": true
+  },
+  {
+    "name": "css",
+    "path": "dist/assets/*.css",
+    "limit": "24 kB",
+    "gzip": true
+  }
+]
+```

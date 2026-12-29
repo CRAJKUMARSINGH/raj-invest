@@ -1,0 +1,41 @@
+### src/engine/drawdown.ts 
+```ts
+import { minor } from './money';
+import type { Minor } from './types';
+
+export function drawdown(peak: Minor, equity: Minor): number {
+  if (peak <= 0) return 0;
+  return 1 - equity / peak;
+}
+
+export function requiredRecovery(d: number): number {
+  if (d <= 0) return 0;
+  if (d >= 1) return Infinity;
+  return d / (1 - d);
+}
+
+export function streakEquity(equity: Minor, fraction: number, n: number): Minor {
+  return minor(Math.round(equity * (1 - fraction) ** n));
+}
+
+export function streakEquityFixed(equity: Minor, budget: Minor, n: number): Minor {
+  return minor(Math.max(0, equity - budget * n));
+}
+
+export interface RecoveryRow {
+  readonly n: number;
+  readonly equity: Minor;
+  readonly lossPct: number;
+}
+
+export function recoveryTable(
+  equity: Minor,
+  fraction: number,
+  maxN: number,
+): readonly RecoveryRow[] {
+  return Array.from({ length: maxN + 1 }, (_, n) => {
+    const e = streakEquity(equity, fraction, n);
+    return { n, equity: e, lossPct: equity > 0 ? (1 - e / equity) * 100 : 0 };
+  });
+}
+```

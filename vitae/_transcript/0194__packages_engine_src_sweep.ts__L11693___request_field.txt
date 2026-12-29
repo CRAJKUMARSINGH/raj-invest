@@ -1,0 +1,21 @@
+### packages/engine/src/sweep.ts — request field
+```ts
+export interface SweepRequest {
+  readonly entry: number;
+  readonly unitScale: number;
+  readonly costBps: number;
+  readonly direction: 'long' | 'short';
+  readonly winRate: number;
+  readonly stops: readonly number[];
+  readonly targets: readonly number[];
+  /** Test hook: milliseconds to stall after each row. Defaults to 0. */
+  readonly delayMs?: number;
+}
+```
+
+`validateSweepRequest` gains one line:
+
+```ts
+if (r.delayMs !== undefined && (!Number.isFinite(r.delayMs) || r.delayMs < 0))
+  throw new SweepError('bad-input');
+```

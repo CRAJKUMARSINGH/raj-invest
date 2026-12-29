@@ -1,0 +1,36 @@
+### packages/ui/src/sweep/SweepGrid.tsx — handler order fixed
+```tsx
+function onKey(e: React.KeyboardEvent) {
+  const row = Math.floor(active / SIZE);
+  const k = e.key;
+
+  // Modifier forms must be tested before their unmodified twins.
+  if (k === 'Home' && e.ctrlKey) return e.preventDefault(), move(0);
+  if (k === 'End' && e.ctrlKey)  return e.preventDefault(), move(SIZE * SIZE - 1);
+  if (k === 'ArrowRight') return e.preventDefault(), move(active + 1);
+  if (k === 'ArrowLeft')  return e.preventDefault(), move(active - 1);
+  if (k === 'ArrowDown')  return e.preventDefault(), move(active + SIZE);
+  if (k === 'ArrowUp')    return e.preventDefault(), move(active - SIZE);
+  if (k === 'Home')       return e.preventDefault(), move(row * SIZE);
+  if (k === 'End')        return e.preventDefault(), move(row * SIZE + SIZE - 1);
+  if (k === 'Enter' && cells[active]) return e.preventDefault(), onApply(cells[active]);
+  if (k === ' ') {
+    e.preventDefault();
+    pinned.current = !pinned.current;
+    onPreview(pinned.current ? cells[active] ?? null : null);
+  }
+}
+```
+
+A regression guard for the class of bug, in `packages/ui/src/sweep/SweepGrid.test.tsx`:
+
+```tsx
+it.each([
+  ['Control+Home', 0], ['Control+End', 24],
+  ['Home', 5], ['End', 9],
+])('%s lands on index %i', async (key, expected) => {
+  renderGrid({ startAt: 6 });
+  await userEvent.keyboard(`{${key}}`);
+  expect(document.querySelector(`#sweep-r${expected}`)).toHaveAttribute('aria-selected', 'true');
+});
+```

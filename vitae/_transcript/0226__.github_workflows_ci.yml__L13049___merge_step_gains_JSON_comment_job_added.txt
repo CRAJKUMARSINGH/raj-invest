@@ -1,0 +1,45 @@
+### .github/workflows/ci.yml — merge step gains JSON, comment job added
+```yaml
+      - run: pnpm exec playwright merge-reports --reporter html,json ./blob-report
+      - uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: playwright-report, retention-days: 14 }
+
+  flaky:
+    if: always() && needs.e2e.result != 'cancelled'
+    needs: [e2e-report]
+    runs-on: ubuntu-latest
+    permissions: { pull-requests: write, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: playwright-report, path: playwright-report }
+      - id: report
+        run: |
+          node scripts/flaky-report.mjs playwright-report/report.json > flaky.md || true
+          echo "count=$(grep -c '^| `' flaky.md || true)" >> "$GITHUB_OUTPUT"
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('flaky.md', 'utf8');
+            const marker = '<!-- flaky-report -->';
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+
+            const { data: comments } = await github.rest.issues.listComments(
+              { owner, repo, issue_number, per_page: 100 });
+            const existing = comments.find((c) => c.body?.startsWith(marker));
+
+            if (existing) {
+              await github.rest.issues.updateComment(
+                { owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment(
+                { owner, repo, issue_number, body });
+            }
+
+            if (${{ steps.report.outputs.count }} > 0) {
+              await github.rest.issues.addLabels(
+                { owner, repo, issue_number, labels: ['flaky'] });
+            }
+```

@@ -1,0 +1,14 @@
+### docs/17-test-tags.md — flaky section added
+```markdown
+## The flaky comment
+
+Every PR with an E2E run gets a sticky comment. Green runs say so in one line;
+a retried test lists its title, browser and retry count, and labels the PR
+`flaky`.
+
+The comment is edited in place on re-run, never duplicated. The label stays
+until a human removes it, so a merged PR that was flaky is visible in history.
+
+Escalation: three appearances in one week on the same spec means quarantine
+that day, with an issue from the template.
+```

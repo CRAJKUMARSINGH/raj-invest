@@ -1,0 +1,102 @@
+### packages/engine/src/worker.ts — rewritten
+```ts
+import { minor, type Minor } from './money';
+import { sweepGrid, validateSweepRequest, type Cell, type SweepRequest } from './sweep';
+import { SweepError, type SweepErrorCode } from './errors';
+
+export const TIMEOUT_MS = 6_000;
+
+export type Inbound =
+  | { type: 'sweep.start'; jobId: number; request: SweepRequest }
+  | { type: 'sweep.cancel'; jobId: number };
+
+export type Outbound =
+  | { type: 'sweep.cell'; jobId: number; index: number; cell: Cell }
+  | { type: 'sweep.progress'; jobId: number; done: number; total: number }
+  | { type: 'sweep.done'; jobId: number }
+  | { type: 'sweep.cancelled'; jobId: number }
+  | { type: 'sweep.timeout'; jobId: number }
+  | { type: 'sweep.error'; jobId: number; code: SweepErrorCode };
+
+const aborted = new Map<number, 'cancel' | 'timeout'>();
+const running = new Set<number>();
+
+let sink: (m: Outbound) => void = (m) => (self as DedicatedWorkerGlobalScope).postMessage(m);
+export function setSink(fn: (m: Outbound) => void) { sink = fn; }
+const post = (m: Outbound) => sink(m);
+
+const yieldToQueue = () => new Promise<void>((r) => setTimeout(r, 0));
+
+export function isInbound(v: unknown): v is Inbound {
+  if (typeof v !== 'object' || v === null) return false;
+  const m = v as Record<string, unknown>;
+  if (typeof m.jobId !== 'number') return false;
+  if (m.type === 'sweep.cancel') return true;
+  if (m.type !== 'sweep.start') return false;
+  const r = m.request as Record<string, unknown> | undefined;
+  return !!r && typeof r.entry === 'number' && Array.isArray(r.stops) && Array.isArray(r.targets);
+}
+
+export async function runJob(jobId: number, request: SweepRequest) {
+  if (running.has(jobId)) return;          // double-start guard
+  running.add(jobId);
+  aborted.delete(jobId);
+
+  const watchdog = setTimeout(() => {
+    aborted.set(jobId, 'timeout');
+    post({ type: 'sweep.timeout', jobId });
+  }, TIMEOUT_MS);
+
+  try {
+    validateSweepRequest(request);
+
+    const input = {
+      entry: minor(request.entry),
+      unitScale: request.unitScale,
+      costBps: request.costBps,
+      direction: request.direction,
+      winRate: request.winRate,
+    };
+
+    let index = 0;
+    for (const cell of sweepGrid(input, request.stops.map(minor), request.targets.map(minor))) {
+      const reason = aborted.get(jobId);
+      if (reason) {
+        // Timeout already posted by the watchdog; only cancel reports itself.
+        if (reason === 'cancel') post({ type: 'sweep.cancelled', jobId });
+        return;
+      }
+      post({ type: 'sweep.cell', jobId, index: index++, cell });
+      if (index % request.targets.length === 0) {
+        post({ type: 'sweep.progress', jobId, done: index,
+               total: request.stops.length * request.targets.length });
+        await yieldToQueue();
+      }
+    }
+
+    // A watchdog that fired during the final yield must win over done.
+    if (aborted.get(jobId) === 'timeout') return;
+    post({ type: 'sweep.done', jobId });
+  } catch (err) {
+    const code = err instanceof SweepError ? err.code : 'bad-input';
+    post({ type: 'sweep.error', jobId, code });
+  } finally {
+    clearTimeout(watchdog);
+    running.delete(jobId);
+    aborted.delete(jobId);
+  }
+}
+
+export function handleInbound(msg: unknown) {
+  if (!isInbound(msg)) return;
+  if (msg.type === 'sweep.cancel') {
+    aborted.set(msg.jobId, 'cancel');
+    return;
+  }
+  void runJob(msg.jobId, msg.request);
+}
+
+(self as DedicatedWorkerGlobalScope).addEventListener('message', (e: MessageEvent) => {
+  handleInbound(e.data);
+});
+```

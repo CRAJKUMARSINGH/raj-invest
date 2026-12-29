@@ -1,0 +1,18 @@
+# Default
+*                                   @vitae/core
+
+# Math is reviewed by two, one must be a math owner
+/packages/engine/                   @vitae/math @vitae/core
+/packages/engine/fixtures/          @vitae/math
+/docs/03-math-spec.md               @vitae/math
+
+# Gates themselves need core review
+/.github/workflows/                 @vitae/core
+/packages/engine/stryker.config.mjs @vitae/core
+
+# Persistence and migrations
+/packages/db/                       @vitae/data @vitae/core
+
+# Privacy and telemetry
+/packages/telemetry/                @vitae/privacy
+/docs/10-security-threat-model.md   @vitae/privacy @vitae/core

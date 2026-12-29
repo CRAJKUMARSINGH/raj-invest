@@ -1,0 +1,11 @@
+### packages/engine/src/worker.ts — row stall
+```ts
+      if (index % request.targets.length === 0) {
+        post({ type: 'sweep.progress', jobId, done: index,
+               total: request.stops.length * request.targets.length });
+        // A stall is what makes the timeout reachable in a test; it also
+        // yields the queue on the default path.
+        if (request.delayMs) await new Promise<void>((r) => setTimeout(r, request.delayMs));
+        else await yieldToQueue();
+      }
+```

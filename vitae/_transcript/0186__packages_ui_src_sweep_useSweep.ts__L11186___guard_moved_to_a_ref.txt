@@ -1,0 +1,76 @@
+### packages/ui/src/sweep/useSweep.ts — guard moved to a ref
+```ts
+export function useSweep() {
+  const [cells, setCells] = useState<Cell[]>([]);
+  const [status, setStatus] = useState<Status>('idle');
+  const [error, setError] = useState<SweepErrorCode | null>(null);
+  const [incomplete, setIncomplete] = useState(false);
+
+  const worker = useRef<Worker | null>(null);
+  const busy = useRef(false);          // authoritative, survives re-render
+  const job = useRef(0);
+  const lastMessage = useRef(0);
+  const watchdog = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  // … axes, winRate, stopWatchdog, startWatchdog unchanged …
+
+  const settle = useCallback(() => {
+    busy.current = false;
+    stopWatchdog();
+  }, [stopWatchdog]);
+
+  const fail = useCallback((code: SweepErrorCode) => {
+    setError(code);
+    setIncomplete(true);
+    setStatus('error');
+    settle();
+  }, [settle]);
+
+  const handle = (msg: Outbound) => {
+    switch (msg.type) {
+      case 'sweep.cell':
+        setStatus((s) => (s === 'stalled' ? 'computing' : s));
+        setCells((prev) => [...prev, msg.cell]);
+        break;
+      case 'sweep.done':  settle(); setStatus('ready'); break;
+      case 'sweep.cancelled': settle(); setStatus('idle'); break;
+      case 'sweep.timeout': fail('timeout'); break;
+      case 'sweep.error': fail(msg.code); break;
+    }
+  };
+
+  const start = useCallback(() => {
+    if (busy.current) return;                       // ref, not closure state
+    busy.current = true;
+
+    worker.current?.terminate();
+    const w = new Worker(new URL('@vitae/engine/worker', import.meta.url), { type: 'module' });
+    worker.current = w;
+    w.addEventListener('message', onMessage);
+
+    job.current += 1;
+    setCells([]);
+    setError(null);
+    setIncomplete(false);
+    setStatus('computing');
+    startWatchdog();
+
+    w.postMessage({ /* … unchanged … */ });
+  }, [axes, winRate, onMessage, startWatchdog]);    // no `status` dependency
+
+  const cancel = useCallback(() => {
+    worker.current?.postMessage({ type: 'sweep.cancel', jobId: job.current });
+    job.current += 1;
+    settle();
+    setStatus('idle');
+  }, [settle]);
+
+  // The hard limit must clear `busy` too, or retry is dead after a hang.
+  useEffect(() => {
+    start();
+    return () => { busy.current = false; stopWatchdog(); worker.current?.terminate(); };
+  }, [start, stopWatchdog]);
+
+  return { cells, status, error, incomplete, progress: cells.length, cancel, retry: start };
+}
+```

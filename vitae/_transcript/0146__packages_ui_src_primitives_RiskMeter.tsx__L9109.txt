@@ -1,0 +1,56 @@
+### packages/ui/src/primitives/RiskMeter.tsx 
+```tsx
+import { useEffect, useRef } from 'react';
+import { useGuardrail } from '@vitae/store';
+import { format } from '@vitae/engine';
+
+export function RiskMeter() {
+  const g = useGuardrail();
+  const wasBreached = useRef(g.breach);
+  const alertRef = useRef<HTMLParagraphElement>(null);
+
+  // Alert fires on the transition into breach only, never on mount.
+  useEffect(() => {
+    if (g.breach && !wasBreached.current) alertRef.current?.replaceChildren();
+    wasBreached.current = g.breach;
+  }, [g.breach]);
+
+  const width = Math.min(100, g.limitPct === 0 ? 0 : (g.pct / g.limitPct) * 100);
+
+  return (
+    <div className="space-y-1" data-breach={g.breach}>
+      <div className="flex items-baseline justify-between text-xs">
+        <span className="label">Open risk</span>
+        {/* Both numbers, always. A bar alone is not a number. */}
+        <span className="font-num tabular-nums">
+          {format(g.openRisk)} / {format(g.limit)}
+          <span className="ml-1 text-[--muted]">({g.pct.toFixed(2)}%)</span>
+        </span>
+      </div>
+
+      <div
+        role="meter"
+        aria-label="Open risk against limit"
+        aria-valuemin={0}
+        aria-valuemax={g.limitPct}
+        aria-valuenow={Number(g.pct.toFixed(2))}
+        aria-valuetext={`${g.pct.toFixed(2)} percent of a ${g.limitPct} percent limit`}
+        className="h-1.5 overflow-hidden rounded-full bg-[--line]"
+      >
+        <div
+          className={`h-full ${g.breach ? 'bg-[--danger]' : 'bg-[--accent]'}`}
+          style={{ width: `${width}%` }}
+        />
+      </div>
+
+      {g.breach && (
+        <p role="alert" className="text-xs text-[--danger]">
+          Open risk is over the {g.limitPct}% limit by {format(-g.headroom)}.
+          Correlation is not a loss limit.
+        </p>
+      )}
+      <p ref={alertRef} className="sr-only" aria-live="assertive" />
+    </div>
+  );
+}
+```

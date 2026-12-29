@@ -1,0 +1,28 @@
+### src/db/migrations.test.ts (added case)
+```ts
+it('backfills legs when upgrading v1 to v2', async () => {
+  const legacy = new RiskwrightDb(name);
+  legacy.close();
+  const raw = indexedDB.open(name);
+  await new Promise<void>((res, rej) => {
+    raw.onsuccess = () => {
+      const db = raw.result;
+      const tx = db.transaction('trades', 'readwrite');
+      tx.objectStore('trades').put({
+        id: 'old', symbol: 'INFY', direction: 'long', setup: 'x',
+        plannedEntry: 5000, plannedStop: 4850, plannedUnits: 10,
+        target: 5300, dollarRisk: 1500, invalidation: 'closes under low',
+        openedAt: 1, closedAt: null, netPnl: null, exitReason: null, note: '', schema: 1,
+      });
+      tx.oncomplete = () => { db.close(); res(); };
+      tx.onerror = () => rej(tx.error);
+    };
+    raw.onerror = () => rej(raw.error);
+  });
+
+  const up = new RiskwrightDb(name);
+  const row = await up.trades.get('old');
+  expect(row?.legs).toEqual([]);
+  up.close();
+});
+```

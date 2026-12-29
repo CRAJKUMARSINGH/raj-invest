@@ -1,0 +1,13 @@
+### packages/engine/src/guardrail.ts — clamping added
+```ts
+export const LIMIT_MIN = 0.1;
+export const LIMIT_MAX = 10;
+export const LIMIT_WARN = 5;
+
+/** One decimal place, always inside range. Non-finite falls back to default. */
+export function clampLimitPct(value: number): number {
+  if (!Number.isFinite(value)) return DEFAULT_LIMIT_PCT;
+  const rounded = Math.round(value * 10) / 10;
+  return Math.min(LIMIT_MAX, Math.max(LIMIT_MIN, rounded));
+}
+```

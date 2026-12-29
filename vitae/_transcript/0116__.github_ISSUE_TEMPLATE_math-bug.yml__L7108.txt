@@ -1,0 +1,33 @@
+### .github/ISSUE_TEMPLATE/math-bug.yml 
+```yaml
+name: Math bug
+description: A formula produces a wrong number
+labels: ["math", "bug", "sev:unset"]
+body:
+  - type: markdown
+    attributes: { value: "Numbers beat prose. Every field is required." }
+  - type: textarea
+    id: inputs
+    attributes:
+      label: Inputs
+      placeholder: "equity=2500000, risk=0.008, entry=123040, stop=120000, unitScale=1"
+    validations: { required: true }
+  - type: input
+    id: got
+    attributes: { label: "Produced" }
+    validations: { required: true }
+  - type: input
+    id: expected
+    attributes: { label: "Expected" }
+    validations: { required: true }
+  - type: textarea
+    id: arithmetic
+    attributes:
+      label: Arithmetic
+      description: Show the steps. Cite the note page or spec §.
+    validations: { required: true }
+  - type: input
+    id: build
+    attributes: { label: "Build sha / version" }
+    validations: { required: true }
+```

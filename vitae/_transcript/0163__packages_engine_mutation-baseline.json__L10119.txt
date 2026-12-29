@@ -1,0 +1,16 @@
+### packages/engine/mutation-baseline.json 
+```json
+{
+  "recorded": "2026-W03",
+  "overall": 94.2,
+  "perFile": {
+    "packages/engine/src/sizing.ts": 96.1,
+    "packages/engine/src/guardrail.ts": 94.8,
+    "packages/engine/src/atr.ts": 95.5,
+    "packages/engine/src/execution.ts": 93.2,
+    "packages/engine/src/exits.ts": 92.6,
+    "packages/engine/src/journal.ts": 93.9,
+    "packages/engine/src/sweep.ts": 95.0
+  }
+}
+```

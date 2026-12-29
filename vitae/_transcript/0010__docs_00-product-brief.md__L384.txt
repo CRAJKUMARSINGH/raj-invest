@@ -1,0 +1,53 @@
+### docs/00-product-brief.md 
+```markdown
+# Product brief
+
+## One line
+
+A calculator that tells you how many units to buy so a stop-out costs exactly
+what you decided it could, and a journal that grades whether you obeyed it.
+
+## The origin
+
+A tweet attached eight pages of lecture notes on position sizing, ATR stops,
+drawdown, expectancy, portfolio risk, execution cost, staged exits, and
+journaling, and claimed $300/day. A Python implementation was built from those
+pages. The arithmetic matched the notes to the decimal and the backtest showed
+no edge. This app is the same arithmetic, made usable in a browser by someone
+who is about to place an order.
+
+## Who it's for
+
+A discretionary trader with a defined setup who already knows their stop, and
+wants the unit count without spreadsheet errors. Secondary: a student learning
+why expectancy math is unforgiving.
+
+## The job to be done
+
+> "I have an entry and a stop. Tell me the size, and stop me when the portfolio
+> is carrying too much risk."
+
+## Success looks like
+
+- Time from opening the app to a defensible unit count: **under 20 seconds**
+- Zero float-drift errors in money math (integer minor units everywhere)
+- Every sized trade can be logged in one keystroke with a required invalidation
+- A user can export their whole journal as CSV and leave
+
+## What we refuse to build in v1
+
+| Temptation | Why not |
+|---|---|
+| Signals / screener | Notes contain none; inventing one hides that |
+| Cloud accounts | IndexedDB is enough; sync is a v2 tax |
+| Broker order routing | Scope creep; clipboard is fine |
+| AI commentary | Adds latency, subtracts trust |
+| Win-rate leaderboards | Sample sizes are too small to mean anything |
+
+## The honesty constraint
+
+Every screen that shows a number derived from the notes gets a one-line
+provenance link to the formula doc. Where a number is an assumption (slippage,
+correlation), it is editable and visibly an assumption — never a default the
+user doesn't know they accepted.
+```

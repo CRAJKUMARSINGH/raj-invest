@@ -1,0 +1,37 @@
+### packages/ui/test/e2e/helpers.ts — worker stubs added
+```ts
+/** Hangs forever: emits nothing, so only the watchdogs can rescue it. */
+export async function stubSweepHang(page: Page) {
+  await page.addInitScript(() => {
+    class HangWorker {
+      listeners: ((e: MessageEvent) => void)[] = [];
+      addEventListener(_: string, fn: (e: MessageEvent) => void) { this.listeners.push(fn); }
+      postMessage() {}
+      terminate() {}
+    }
+    // @ts-expect-error test shim
+    window.Worker = HangWorker;
+  });
+}
+
+/** Emits one cell, then a coded error. */
+export async function stubSweepError(page: Page, code: string) {
+  await page.addInitScript((errorCode: string) => {
+    class ErrorWorker {
+      listeners: ((e: MessageEvent) => void)[] = [];
+      addEventListener(_: string, fn: (e: MessageEvent) => void) { this.listeners.push(fn); }
+      postMessage(m: { jobId: number }) {
+        const emit = (d: unknown) =>
+          this.listeners.forEach((f) => f({ data: d } as MessageEvent));
+        emit({ type: 'sweep.cell', jobId: m.jobId, index: 0,
+               cell: { ev: -0.1, stop: 4850, target: 5450, rewardRisk: 1,
+                       breakeven: 0.5, belowBreakeven: true, marginal: false } });
+        emit({ type: 'sweep.error', jobId: m.jobId, code: errorCode });
+      }
+      terminate() {}
+    }
+    // @ts-expect-error test shim
+    window.Worker = ErrorWorker;
+  }, code);
+}
+```

@@ -1,0 +1,94 @@
+### docs/04-domain-model.md 
+```markdown
+# Domain model
+
+## Money and units
+
+```ts
+export type Minor = number & { readonly __brand: 'Minor' };
+export interface Instrument {
+  readonly symbol: string;
+  readonly currency: string;
+  readonly unitScale: number;   // 1 for shares, 1e8 for crypto
+  readonly tickMinor: Minor;
+}
+```
+
+`unitScale` is why BTC works: at 1e8, a $0.10 stop distance is 10,000,000
+scaled units, not `0.07` rounded to zero.
+
+## Sizing
+
+```ts
+export type SkipReason =
+  | 'stop-equals-entry' | 'empty-budget'
+  | 'rounds-to-zero'    | 'stop-wrong-side';
+
+export interface SizingInput {
+  readonly equity: Minor;
+  readonly riskFraction: number;
+  readonly entry: Minor;
+  readonly stop: Minor;
+  readonly costBps: number;
+  readonly unitScale: number;
+  readonly target?: Minor;
+}
+
+export interface Sizing {
+  readonly riskBudget: Minor;
+  readonly priceRisk: Minor;
+  readonly costPerUnit: Minor;
+  readonly lossPerUnit: Minor;
+  readonly units: number;
+  readonly notional: Minor;
+  readonly capitalUsedPct: number;
+  readonly rewardRisk: number | null;
+  readonly lossAtStop: Minor;
+  readonly skip: SkipReason | null;
+}
+```
+
+## Trade
+
+```ts
+export interface Trade {
+  readonly id: string;              // uuid v7
+  readonly symbol: string;
+  readonly direction: 'long' | 'short';
+  readonly setup: string;
+  readonly plannedEntry: Minor;
+  readonly plannedStop: Minor;
+  readonly plannedUnits: number;
+  readonly target: Minor;
+  readonly dollarRisk: Minor;
+  readonly invalidation: string;    // required, non-empty
+  readonly openedAt: number;
+  readonly closedAt: number | null;
+  readonly netPnl: Minor | null;
+  readonly exitReason: ExitReason | null;
+  readonly note: string;
+}
+
+export type ExitReason =
+  | 'target' | 'stop' | 'batches' | 'timeout' | 'manual' | 'invalidated';
+```
+
+`realizedR` is derived, never stored — one source of truth.
+
+## Candle
+
+`{ t, o, h, l, c, v }`, all prices `Minor`, ascending, no gaps filled.
+
+## Invariants
+
+1. `units * unitScale` is an integer
+2. `dollarRisk` on a stored trade is frozen at entry and never recomputed
+3. `closedAt !== null` iff `netPnl !== null`
+4. `stop` is on the correct side of `entry` for the direction
+5. Schema version is on every persisted record
+
+## Persistence
+
+Dexie, `version(1)`: `trades` (index `openedAt`, `symbol`), `snapshots`
+(backtest runs, index `createdAt`), `settings` (singleton). Additive only.
+```

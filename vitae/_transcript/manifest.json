@@ -1,0 +1,2512 @@
+{
+  "entries": [
+    {
+      "seq": 0,
+      "line": 7,
+      "path": "README.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 1,
+      "line": 67,
+      "path": "LICENSE",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 2,
+      "line": 95,
+      "path": "CONTRIBUTING.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 3,
+      "line": 145,
+      "path": "CODE_OF_CONDUCT.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 4,
+      "line": 164,
+      "path": "CHANGELOG.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 5,
+      "line": 185,
+      "path": ".github/ISSUE_TEMPLATE/math-bug.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 6,
+      "line": 226,
+      "path": ".github/ISSUE_TEMPLATE/feature.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 7,
+      "line": 261,
+      "path": ".github/pull_request_template.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 8,
+      "line": 293,
+      "path": ".github/workflows/ci.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 9,
+      "line": 353,
+      "path": ".github/workflows/release.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 10,
+      "line": 384,
+      "path": "docs/00-product-brief.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 11,
+      "line": 441,
+      "path": "docs/01-architecture.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 12,
+      "line": 526,
+      "path": "docs/02-math-spec.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 13,
+      "line": 661,
+      "path": "docs/03-design-system.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 14,
+      "line": 728,
+      "path": "docs/04-domain-model.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 15,
+      "line": 826,
+      "path": "docs/05-testing-strategy.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 16,
+      "line": 903,
+      "path": "docs/06-data-and-privacy.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 17,
+      "line": 953,
+      "path": "docs/07-accessibility.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 18,
+      "line": 1010,
+      "path": "docs/08-release-and-versioning.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 19,
+      "line": 1057,
+      "path": "docs/adr/0001-client-side-math.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 20,
+      "line": 1094,
+      "path": "docs/adr/0002-integer-minor-units.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 21,
+      "line": 1132,
+      "path": "docs/roadmap/README.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 22,
+      "line": 1166,
+      "path": "docs/roadmap/week-01.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 23,
+      "line": 1205,
+      "path": "docs/roadmap/week-02.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 24,
+      "line": 1241,
+      "path": "docs/roadmap/week-03.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 25,
+      "line": 1279,
+      "path": "docs/roadmap/week-04.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 26,
+      "line": 1317,
+      "path": "docs/roadmap/week-05.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 27,
+      "line": 1352,
+      "path": "docs/roadmap/week-06.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 28,
+      "line": 1387,
+      "path": "docs/roadmap/week-07.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 29,
+      "line": 1422,
+      "path": "docs/roadmap/week-08.md",
+      "annot": "",
+      "lang": "md"
+    },
+    {
+      "seq": 30,
+      "line": 1460,
+      "path": "docs/roadmap/week-09.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 31,
+      "line": 1495,
+      "path": "docs/roadmap/week-10.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 32,
+      "line": 1532,
+      "path": "docs/roadmap/week-11.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 33,
+      "line": 1568,
+      "path": "docs/roadmap/week-12.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 34,
+      "line": 1603,
+      "path": "docs/roadmap/week-13.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 35,
+      "line": 1633,
+      "path": "docs/roadmap/week-14.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 36,
+      "line": 1680,
+      "path": "src/engine/__tests__/sizing.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 37,
+      "line": 1851,
+      "path": "src/engine/__tests__/sizing.prop.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 38,
+      "line": 1954,
+      "path": "src/engine/types.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 39,
+      "line": 2082,
+      "path": "src/engine/money.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 40,
+      "line": 2142,
+      "path": "src/engine/sizing.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 41,
+      "line": 2259,
+      "path": "src/engine/atr.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 42,
+      "line": 2319,
+      "path": "src/engine/drawdown.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 43,
+      "line": 2362,
+      "path": "src/engine/expectancy.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 44,
+      "line": 2416,
+      "path": "src/engine/portfolio.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 45,
+      "line": 2492,
+      "path": "src/engine/execution.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 46,
+      "line": 2536,
+      "path": "src/engine/exits.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 47,
+      "line": 2621,
+      "path": "src/engine/journal.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 48,
+      "line": 2677,
+      "path": "src/engine/index.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 49,
+      "line": 2696,
+      "path": "src/store/sizing.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 50,
+      "line": 2762,
+      "path": "src/ui/primitives/NumberField.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 51,
+      "line": 2840,
+      "path": "src/ui/primitives/SkipBanner.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 52,
+      "line": 2855,
+      "path": "src/ui/primitives/RiskMeter.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 53,
+      "line": 2890,
+      "path": "src/ui/primitives/ProvenanceLink.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 54,
+      "line": 2906,
+      "path": "src/ui/screens/Calculator.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 55,
+      "line": 3075,
+      "path": "e2e/calculator.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 56,
+      "line": 3176,
+      "path": "src/db/schema.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 57,
+      "line": 3222,
+      "path": "src/db/repo.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 58,
+      "line": 3250,
+      "path": "src/store/journal.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 59,
+      "line": 3410,
+      "path": "src/db/migrations.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 60,
+      "line": 3470,
+      "path": "src/store/journal.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 61,
+      "line": 3564,
+      "path": "src/ui/screens/Journal.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 62,
+      "line": 3719,
+      "path": "src/engine/levels.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 63,
+      "line": 3762,
+      "path": "src/engine/levels.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 64,
+      "line": 3820,
+      "path": "src/data/candles.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 65,
+      "line": 3936,
+      "path": "src/data/candles.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 66,
+      "line": 4010,
+      "path": "src/ui/chart/useCandles.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 67,
+      "line": 4055,
+      "path": "src/ui/chart/Candles.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 68,
+      "line": 4272,
+      "path": "src/ui/chart/ChartPanel.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 69,
+      "line": 4326,
+      "path": "e2e/chart.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 70,
+      "line": 4401,
+      "path": "src/hooks/useLogTrade.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 71,
+      "line": 4447,
+      "path": "src/app/routes.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 72,
+      "line": 4505,
+      "path": "src/app/useHashRoute.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 73,
+      "line": 4565,
+      "path": "src/engine/types.ts",
+      "annot": "(additions)",
+      "lang": "ts"
+    },
+    {
+      "seq": 74,
+      "line": 4579,
+      "path": "src/engine/journal.ts",
+      "annot": "(replaces the close helpers)",
+      "lang": "ts"
+    },
+    {
+      "seq": 75,
+      "line": 4614,
+      "path": "src/store/journal.ts",
+      "annot": "(replaces `closeTrade`)",
+      "lang": "ts"
+    },
+    {
+      "seq": 76,
+      "line": 4682,
+      "path": "src/db/schema.ts",
+      "annot": "(v2, additive)",
+      "lang": "ts"
+    },
+    {
+      "seq": 77,
+      "line": 4694,
+      "path": "src/db/migrations.test.ts",
+      "annot": "(added case)",
+      "lang": "ts"
+    },
+    {
+      "seq": 78,
+      "line": 4724,
+      "path": "src/ui/screens/CloseRow.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 79,
+      "line": 4822,
+      "path": "src/engine/__tests__/fills.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 80,
+      "line": 4878,
+      "path": "src/io/csv.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 81,
+      "line": 5044,
+      "path": "src/io/csv.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 82,
+      "line": 5115,
+      "path": "src/io/download.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 83,
+      "line": 5137,
+      "path": "src/engine/backtest.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 84,
+      "line": 5385,
+      "path": "src/engine/worker.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 85,
+      "line": 5427,
+      "path": "src/engine/__tests__/backtest.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 86,
+      "line": 5549,
+      "path": "src/ui/screens/Backtest.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 87,
+      "line": 5656,
+      "path": "e2e/backtest.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 88,
+      "line": 5730,
+      "path": "README.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 89,
+      "line": 5792,
+      "path": "LICENSE",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 90,
+      "line": 5820,
+      "path": "SECURITY.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 91,
+      "line": 5862,
+      "path": "CODEOWNERS",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 92,
+      "line": 5887,
+      "path": "CONTRIBUTING.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 93,
+      "line": 5935,
+      "path": "docs/00-product-brief.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 94,
+      "line": 5996,
+      "path": "docs/01-architecture.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 95,
+      "line": 6075,
+      "path": "docs/02-single-window-spec.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 96,
+      "line": 6166,
+      "path": "docs/03-math-spec.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 97,
+      "line": 6271,
+      "path": "docs/04-domain-model.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 98,
+      "line": 6338,
+      "path": "docs/05-design-system.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 99,
+      "line": 6379,
+      "path": "docs/06-testing-strategy.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 100,
+      "line": 6440,
+      "path": "docs/07-accessibility.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 101,
+      "line": 6491,
+      "path": "docs/08-performance-budgets.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 102,
+      "line": 6526,
+      "path": "docs/09-observability.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 103,
+      "line": 6571,
+      "path": "docs/10-security-threat-model.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 104,
+      "line": 6621,
+      "path": "docs/11-i18n.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 105,
+      "line": 6651,
+      "path": "docs/12-release-and-versioning.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 106,
+      "line": 6704,
+      "path": "docs/13-runbook.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 107,
+      "line": 6754,
+      "path": "docs/adr/0001-single-window-ia.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 108,
+      "line": 6797,
+      "path": "docs/adr/0002-view-state-not-url.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 109,
+      "line": 6832,
+      "path": "docs/adr/0003-integer-minor-units.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 110,
+      "line": 6870,
+      "path": "docs/adr/0004-csp-without-nonces.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 111,
+      "line": 6911,
+      "path": "docs/roadmap/README.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 112,
+      "line": 6952,
+      "path": ".github/workflows/ci.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 113,
+      "line": 7029,
+      "path": ".github/workflows/release.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 114,
+      "line": 7066,
+      "path": ".github/workflows/codeql.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 115,
+      "line": 7088,
+      "path": ".github/workflows/dependency-review.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 116,
+      "line": 7108,
+      "path": ".github/ISSUE_TEMPLATE/math-bug.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 117,
+      "line": 7145,
+      "path": ".github/pull_request_template.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 118,
+      "line": 7175,
+      "path": "packages/engine/src/money.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 119,
+      "line": 7205,
+      "path": "packages/engine/src/sizing.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 120,
+      "line": 7275,
+      "path": "packages/ui/src/window/Shell.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 121,
+      "line": 7322,
+      "path": "packages/ui/src/keys/useRegionKeys.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 122,
+      "line": 7361,
+      "path": "eslint.boundaries.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 123,
+      "line": 7404,
+      "path": "packages/engine/fixtures/README.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 124,
+      "line": 7451,
+      "path": "packages/engine/fixtures/notes.json",
+      "annot": "",
+      "lang": "json"
+    },
+    {
+      "seq": 125,
+      "line": 7698,
+      "path": "packages/engine/src/sizing.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 126,
+      "line": 7774,
+      "path": "packages/engine/test/arbitraries.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 127,
+      "line": 7823,
+      "path": "packages/engine/test/properties/sizing.prop.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 128,
+      "line": 7941,
+      "path": "packages/engine/test/properties/math.prop.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 129,
+      "line": 8071,
+      "path": "packages/engine/test/fixtures/sizing.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 130,
+      "line": 8126,
+      "path": "stryker.config.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 131,
+      "line": 8147,
+      "path": "packages/ui/src/copy/result.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 132,
+      "line": 8191,
+      "path": "packages/ui/src/regions/ResultRegion.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 133,
+      "line": 8284,
+      "path": "packages/ui/src/primitives/SkipBanner.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 134,
+      "line": 8306,
+      "path": "packages/ui/src/regions/ResultRegion.test.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 135,
+      "line": 8391,
+      "path": "docs/02a-result-states.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 136,
+      "line": 8430,
+      "path": "docs/02b-chart-overlay.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 137,
+      "line": 8519,
+      "path": "packages/ui/src/regions/ChartOverlay.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 138,
+      "line": 8586,
+      "path": "packages/ui/test/e2e/chart-overlay.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 139,
+      "line": 8668,
+      "path": "docs/02c-sweep-grid.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 140,
+      "line": 8760,
+      "path": "packages/ui/src/regions/SweepOverlay.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 141,
+      "line": 8847,
+      "path": "packages/ui/src/sweep/SweepGrid.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 142,
+      "line": 8955,
+      "path": "packages/ui/src/sweep/SweepReadout.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 143,
+      "line": 8976,
+      "path": "packages/ui/test/e2e/sweep-grid.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 144,
+      "line": 9045,
+      "path": "packages/ui/test/e2e/sweep-empty.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 145,
+      "line": 9072,
+      "path": "packages/engine/src/guardrail.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 146,
+      "line": 9109,
+      "path": "packages/ui/src/primitives/RiskMeter.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 147,
+      "line": 9169,
+      "path": "docs/02d-guardrail-states.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 148,
+      "line": 9226,
+      "path": "packages/ui/src/primitives/RiskMeter.test.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 149,
+      "line": 9306,
+      "path": "packages/engine/test/properties/guardrail.prop.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 150,
+      "line": 9377,
+      "path": "packages/engine/test/properties/guardrail.prop.test.ts",
+      "annot": "\u2014 red first",
+      "lang": "ts"
+    },
+    {
+      "seq": 151,
+      "line": 9486,
+      "path": "packages/engine/src/guardrail.ts",
+      "annot": "\u2014 green",
+      "lang": "ts"
+    },
+    {
+      "seq": 152,
+      "line": 9537,
+      "path": "packages/ui/test/e2e/sweep-grid.spec.ts",
+      "annot": "\u2014 added red case",
+      "lang": "ts"
+    },
+    {
+      "seq": 153,
+      "line": 9552,
+      "path": "packages/ui/src/sweep/SweepGrid.tsx",
+      "annot": "\u2014 handler order fixed",
+      "lang": "tsx"
+    },
+    {
+      "seq": 154,
+      "line": 9594,
+      "path": "packages/engine/src/sweep.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 155,
+      "line": 9660,
+      "path": "packages/engine/src/worker.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 156,
+      "line": 9750,
+      "path": "packages/ui/src/sweep/useSweep.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 157,
+      "line": 9827,
+      "path": "packages/ui/src/sweep/guards.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 158,
+      "line": 9852,
+      "path": "packages/engine/test/sweep.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 159,
+      "line": 9930,
+      "path": "packages/ui/test/worker-cancel.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 160,
+      "line": 9993,
+      "path": "scripts/fixture-hash.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 161,
+      "line": 10030,
+      "path": "scripts/fixture-guard.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 162,
+      "line": 10064,
+      "path": "scripts/mutation-budget.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 163,
+      "line": 10119,
+      "path": "packages/engine/mutation-baseline.json",
+      "annot": "",
+      "lang": "json"
+    },
+    {
+      "seq": 164,
+      "line": 10137,
+      "path": ".github/workflows/ci.yml",
+      "annot": "\u2014 engine and fixture jobs replaced",
+      "lang": "yaml"
+    },
+    {
+      "seq": 165,
+      "line": 10173,
+      "path": ".github/workflows/mutation-baseline.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 166,
+      "line": 10203,
+      "path": "package.json",
+      "annot": "scripts",
+      "lang": "json"
+    },
+    {
+      "seq": 167,
+      "line": 10218,
+      "path": "docs/adr/0005-mutation-budget.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 168,
+      "line": 10272,
+      "path": "scripts/mutation-baseline-write.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 169,
+      "line": 10329,
+      "path": "scripts/mutation-baseline-diff.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 170,
+      "line": 10378,
+      "path": ".github/workflows/mutation-baseline.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 171,
+      "line": 10424,
+      "path": "CODEOWNERS",
+      "annot": "\u2014 added lines",
+      "lang": "markdown"
+    },
+    {
+      "seq": 172,
+      "line": 10454,
+      "path": "docs/15-mutation-baseline-review.md",
+      "annot": "\u2014 completed",
+      "lang": "markdown"
+    },
+    {
+      "seq": 173,
+      "line": 10517,
+      "path": "scripts/mutation-baseline-validate.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 174,
+      "line": 10548,
+      "path": "packages/engine/src/errors.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 175,
+      "line": 10562,
+      "path": "packages/engine/src/sweep.ts",
+      "annot": "\u2014 validation added",
+      "lang": "ts"
+    },
+    {
+      "seq": 176,
+      "line": 10598,
+      "path": "packages/engine/src/worker.ts",
+      "annot": "\u2014 rewritten",
+      "lang": "ts"
+    },
+    {
+      "seq": 177,
+      "line": 10702,
+      "path": "packages/ui/src/sweep/useSweep.ts",
+      "annot": "\u2014 stall detection added",
+      "lang": "ts"
+    },
+    {
+      "seq": 178,
+      "line": 10832,
+      "path": "packages/ui/src/copy/sweep.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 179,
+      "line": 10848,
+      "path": "packages/ui/src/regions/SweepOverlay.tsx",
+      "annot": "\u2014 error and stall branches",
+      "lang": "tsx"
+    },
+    {
+      "seq": 180,
+      "line": 10867,
+      "path": "docs/02c-sweep-grid.md",
+      "annot": "\u2014 state table amendment",
+      "lang": "markdown"
+    },
+    {
+      "seq": 181,
+      "line": 10897,
+      "path": "packages/engine/test/worker.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 182,
+      "line": 10999,
+      "path": "packages/ui/test/worker-stall.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 183,
+      "line": 11085,
+      "path": "packages/ui/src/sweep/guards.test.ts",
+      "annot": "\u2014 red",
+      "lang": "ts"
+    },
+    {
+      "seq": 184,
+      "line": 11111,
+      "path": "packages/ui/src/sweep/guards.ts",
+      "annot": "\u2014 green",
+      "lang": "ts"
+    },
+    {
+      "seq": 185,
+      "line": 11148,
+      "path": "packages/ui/test/worker-start-guard.test.ts",
+      "annot": "\u2014 red",
+      "lang": "ts"
+    },
+    {
+      "seq": 186,
+      "line": 11186,
+      "path": "packages/ui/src/sweep/useSweep.ts",
+      "annot": "\u2014 guard moved to a ref",
+      "lang": "ts"
+    },
+    {
+      "seq": 187,
+      "line": 11270,
+      "path": "packages/engine/src/guardrail.ts",
+      "annot": "\u2014 clamping added",
+      "lang": "ts"
+    },
+    {
+      "seq": 188,
+      "line": 11285,
+      "path": "packages/engine/test/guardrail-clamp.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 189,
+      "line": 11324,
+      "path": "packages/ui/src/regions/LimitEditor.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 190,
+      "line": 11403,
+      "path": "packages/ui/src/regions/LimitEditor.test.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 191,
+      "line": 11497,
+      "path": "packages/ui/test/guardrail-limit.integration.test.tsx",
+      "annot": "",
+      "lang": "tsx"
+    },
+    {
+      "seq": 192,
+      "line": 11536,
+      "path": "packages/ui/test/e2e/sweep-failure.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 193,
+      "line": 11640,
+      "path": "packages/ui/test/e2e/helpers.ts",
+      "annot": "\u2014 worker stubs added",
+      "lang": "ts"
+    },
+    {
+      "seq": 194,
+      "line": 11693,
+      "path": "packages/engine/src/sweep.ts",
+      "annot": "\u2014 request field",
+      "lang": "ts"
+    },
+    {
+      "seq": 195,
+      "line": 11716,
+      "path": "packages/engine/src/worker.ts",
+      "annot": "\u2014 row stall",
+      "lang": "ts"
+    },
+    {
+      "seq": 196,
+      "line": 11731,
+      "path": "packages/engine/test/worker-delay.test.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 197,
+      "line": 11772,
+      "path": "packages/ui/test/e2e/sweep-wallclock.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 198,
+      "line": 11855,
+      "path": "packages/ui/test/fixtures/sweep.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 199,
+      "line": 11922,
+      "path": "packages/ui/test/e2e/sweep-tone.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 200,
+      "line": 11958,
+      "path": "playwright.config.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 201,
+      "line": 11992,
+      "path": ".github/workflows/ci.yml",
+      "annot": "\u2014 `ui` job replaced, `e2e` split out",
+      "lang": "yaml"
+    },
+    {
+      "seq": 202,
+      "line": 12064,
+      "path": ".github/workflows/nightly.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 203,
+      "line": 12093,
+      "path": "package.json",
+      "annot": "scripts",
+      "lang": "json"
+    },
+    {
+      "seq": 204,
+      "line": 12121,
+      "path": "packages/ui/test/e2e/visual/stabilize.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 205,
+      "line": 12149,
+      "path": "packages/ui/test/e2e/visual/sweep.visual.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 206,
+      "line": 12226,
+      "path": "packages/ui/test/e2e/visual/guardrail.visual.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 207,
+      "line": 12281,
+      "path": "playwright.config.ts",
+      "annot": "\u2014 snapshot paths and visual project",
+      "lang": "ts"
+    },
+    {
+      "seq": 208,
+      "line": 12310,
+      "path": "docs/16-visual-baselines.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 209,
+      "line": 12365,
+      "path": ".size-limit.json",
+      "annot": "",
+      "lang": "json"
+    },
+    {
+      "seq": 210,
+      "line": 12396,
+      "path": "lighthouserc.json",
+      "annot": "",
+      "lang": "json"
+    },
+    {
+      "seq": 211,
+      "line": 12423,
+      "path": "packages/engine/bench/sizing.bench.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 212,
+      "line": 12441,
+      "path": "scripts/bench-budget.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 213,
+      "line": 12459,
+      "path": ".github/workflows/nightly.yml",
+      "annot": "\u2014 perf job appended",
+      "lang": "yaml"
+    },
+    {
+      "seq": 214,
+      "line": 12519,
+      "path": "docs/08-performance-budgets.md",
+      "annot": "\u2014 enforcement amendment",
+      "lang": "markdown"
+    },
+    {
+      "seq": 215,
+      "line": 12542,
+      "path": "docs/17-test-tags.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 216,
+      "line": 12599,
+      "path": "docs/06-testing-strategy.md",
+      "annot": "\u2014 pointer added",
+      "lang": "markdown"
+    },
+    {
+      "seq": 217,
+      "line": 12623,
+      "path": "docs/18-chart-visual-strategy.md",
+      "annot": "",
+      "lang": "markdown"
+    },
+    {
+      "seq": 218,
+      "line": 12693,
+      "path": "packages/ui/test/e2e/visual/chart-signature.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 219,
+      "line": 12739,
+      "path": "packages/ui/test/e2e/visual/chart.visual.spec.ts",
+      "annot": "",
+      "lang": "ts"
+    },
+    {
+      "seq": 220,
+      "line": 12839,
+      "path": "docs/16-visual-baselines.md",
+      "annot": "\u2014 coverage table updated",
+      "lang": "markdown"
+    },
+    {
+      "seq": 221,
+      "line": 12857,
+      "path": ".github/ISSUE_TEMPLATE/quarantine.yml",
+      "annot": "",
+      "lang": "yaml"
+    },
+    {
+      "seq": 222,
+      "line": 12903,
+      "path": "scripts/quarantine-check.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 223,
+      "line": 12975,
+      "path": ".github/workflows/ci.yml",
+      "annot": "\u2014 job added",
+      "lang": "yaml"
+    },
+    {
+      "seq": 224,
+      "line": 12987,
+      "path": "docs/17-test-tags.md",
+      "annot": "\u2014 rules tightened",
+      "lang": "markdown"
+    },
+    {
+      "seq": 225,
+      "line": 13009,
+      "path": "scripts/flaky-report.mjs",
+      "annot": "",
+      "lang": "js"
+    },
+    {
+      "seq": 226,
+      "line": 13049,
+      "path": ".github/workflows/ci.yml",
+      "annot": "\u2014 merge step gains JSON, comment job added",
+      "lang": "yaml"
+    },
+    {
+      "seq": 227,
+      "line": 13098,
+      "path": "docs/17-test-tags.md",
+      "annot": "\u2014 flaky section added",
+      "lang": "markdown"
+    }
+  ],
+  "chosen": {
+    "README.md": {
+      "line": 5730,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "LICENSE": {
+      "line": 5792,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "CONTRIBUTING.md": {
+      "line": 5887,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "CODE_OF_CONDUCT.md": {
+      "line": 145,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "CHANGELOG.md": {
+      "line": 164,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    ".github/ISSUE_TEMPLATE/math-bug.yml": {
+      "line": 7108,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    ".github/ISSUE_TEMPLATE/feature.yml": {
+      "line": 226,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    ".github/pull_request_template.md": {
+      "line": 7145,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    ".github/workflows/ci.yml": {
+      "line": 6952,
+      "versions": 6,
+      "chosen_annot": ""
+    },
+    ".github/workflows/release.yml": {
+      "line": 7029,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/00-product-brief.md": {
+      "line": 5935,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/01-architecture.md": {
+      "line": 5996,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/02-math-spec.md": {
+      "line": 526,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/03-design-system.md": {
+      "line": 661,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/04-domain-model.md": {
+      "line": 6271,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/05-testing-strategy.md": {
+      "line": 826,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/06-data-and-privacy.md": {
+      "line": 903,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/07-accessibility.md": {
+      "line": 6440,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/08-release-and-versioning.md": {
+      "line": 1010,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/adr/0001-client-side-math.md": {
+      "line": 1057,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/adr/0002-integer-minor-units.md": {
+      "line": 1094,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/README.md": {
+      "line": 6911,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-01.md": {
+      "line": 1166,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-02.md": {
+      "line": 1205,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-03.md": {
+      "line": 1241,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-04.md": {
+      "line": 1279,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-05.md": {
+      "line": 1317,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-06.md": {
+      "line": 1352,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-07.md": {
+      "line": 1387,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-08.md": {
+      "line": 1422,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-09.md": {
+      "line": 1460,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-10.md": {
+      "line": 1495,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-11.md": {
+      "line": 1532,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-12.md": {
+      "line": 1568,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-13.md": {
+      "line": 1603,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/roadmap/week-14.md": {
+      "line": 1633,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/__tests__/sizing.test.ts": {
+      "line": 1680,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/__tests__/sizing.prop.test.ts": {
+      "line": 1851,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/types.ts": {
+      "line": 1954,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "src/engine/money.ts": {
+      "line": 2082,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/sizing.ts": {
+      "line": 2142,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/atr.ts": {
+      "line": 2259,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/drawdown.ts": {
+      "line": 2319,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/expectancy.ts": {
+      "line": 2362,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/portfolio.ts": {
+      "line": 2416,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/execution.ts": {
+      "line": 2492,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/exits.ts": {
+      "line": 2536,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/journal.ts": {
+      "line": 2621,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "src/engine/index.ts": {
+      "line": 2677,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/store/sizing.ts": {
+      "line": 2696,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/primitives/NumberField.tsx": {
+      "line": 2762,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/primitives/SkipBanner.tsx": {
+      "line": 2840,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/primitives/RiskMeter.tsx": {
+      "line": 2855,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/primitives/ProvenanceLink.tsx": {
+      "line": 2890,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/screens/Calculator.tsx": {
+      "line": 2906,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "e2e/calculator.spec.ts": {
+      "line": 3075,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/db/schema.ts": {
+      "line": 3176,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "src/db/repo.ts": {
+      "line": 3222,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/store/journal.ts": {
+      "line": 3250,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "src/db/migrations.test.ts": {
+      "line": 3410,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "src/store/journal.test.ts": {
+      "line": 3470,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/screens/Journal.tsx": {
+      "line": 3564,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/levels.ts": {
+      "line": 3719,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/levels.test.ts": {
+      "line": 3762,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/data/candles.ts": {
+      "line": 3820,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/data/candles.test.ts": {
+      "line": 3936,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/chart/useCandles.ts": {
+      "line": 4010,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/chart/Candles.tsx": {
+      "line": 4055,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/chart/ChartPanel.tsx": {
+      "line": 4272,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "e2e/chart.spec.ts": {
+      "line": 4326,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/hooks/useLogTrade.ts": {
+      "line": 4401,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/app/routes.tsx": {
+      "line": 4447,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/app/useHashRoute.ts": {
+      "line": 4505,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/screens/CloseRow.tsx": {
+      "line": 4724,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/__tests__/fills.test.ts": {
+      "line": 4822,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/io/csv.ts": {
+      "line": 4878,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/io/csv.test.ts": {
+      "line": 5044,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/io/download.ts": {
+      "line": 5115,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/backtest.ts": {
+      "line": 5137,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/worker.ts": {
+      "line": 5385,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/engine/__tests__/backtest.test.ts": {
+      "line": 5427,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "src/ui/screens/Backtest.tsx": {
+      "line": 5549,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "e2e/backtest.spec.ts": {
+      "line": 5656,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "SECURITY.md": {
+      "line": 5820,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "CODEOWNERS": {
+      "line": 5862,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/02-single-window-spec.md": {
+      "line": 6075,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/03-math-spec.md": {
+      "line": 6166,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/05-design-system.md": {
+      "line": 6338,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/06-testing-strategy.md": {
+      "line": 6379,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/08-performance-budgets.md": {
+      "line": 6491,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "docs/09-observability.md": {
+      "line": 6526,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/10-security-threat-model.md": {
+      "line": 6571,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/11-i18n.md": {
+      "line": 6621,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/12-release-and-versioning.md": {
+      "line": 6651,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/13-runbook.md": {
+      "line": 6704,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/adr/0001-single-window-ia.md": {
+      "line": 6754,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/adr/0002-view-state-not-url.md": {
+      "line": 6797,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/adr/0003-integer-minor-units.md": {
+      "line": 6832,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/adr/0004-csp-without-nonces.md": {
+      "line": 6870,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    ".github/workflows/codeql.yml": {
+      "line": 7066,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    ".github/workflows/dependency-review.yml": {
+      "line": 7088,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/src/money.ts": {
+      "line": 7175,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/src/sizing.ts": {
+      "line": 7698,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/window/Shell.tsx": {
+      "line": 7275,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/keys/useRegionKeys.ts": {
+      "line": 7322,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "eslint.boundaries.mjs": {
+      "line": 7361,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/fixtures/README.md": {
+      "line": 7404,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/fixtures/notes.json": {
+      "line": 7451,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/arbitraries.ts": {
+      "line": 7774,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/properties/sizing.prop.test.ts": {
+      "line": 7823,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/properties/math.prop.test.ts": {
+      "line": 7941,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/fixtures/sizing.test.ts": {
+      "line": 8071,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "stryker.config.mjs": {
+      "line": 8126,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/copy/result.ts": {
+      "line": 8147,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/regions/ResultRegion.tsx": {
+      "line": 8191,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/primitives/SkipBanner.tsx": {
+      "line": 8284,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/regions/ResultRegion.test.tsx": {
+      "line": 8306,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/02a-result-states.md": {
+      "line": 8391,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/02b-chart-overlay.md": {
+      "line": 8430,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/regions/ChartOverlay.tsx": {
+      "line": 8519,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/chart-overlay.spec.ts": {
+      "line": 8586,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/02c-sweep-grid.md": {
+      "line": 8668,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/regions/SweepOverlay.tsx": {
+      "line": 8760,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/sweep/SweepGrid.tsx": {
+      "line": 8847,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/sweep/SweepReadout.tsx": {
+      "line": 8955,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/sweep-grid.spec.ts": {
+      "line": 8976,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/sweep-empty.spec.ts": {
+      "line": 9045,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/src/guardrail.ts": {
+      "line": 9072,
+      "versions": 3,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/primitives/RiskMeter.tsx": {
+      "line": 9109,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/02d-guardrail-states.md": {
+      "line": 9169,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/primitives/RiskMeter.test.tsx": {
+      "line": 9226,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/properties/guardrail.prop.test.ts": {
+      "line": 9306,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/engine/src/sweep.ts": {
+      "line": 9594,
+      "versions": 3,
+      "chosen_annot": ""
+    },
+    "packages/engine/src/worker.ts": {
+      "line": 9660,
+      "versions": 3,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/sweep/useSweep.ts": {
+      "line": 9750,
+      "versions": 3,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/sweep/guards.ts": {
+      "line": 9827,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/sweep.test.ts": {
+      "line": 9852,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/worker-cancel.test.ts": {
+      "line": 9930,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/fixture-hash.mjs": {
+      "line": 9993,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/fixture-guard.mjs": {
+      "line": 10030,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/mutation-budget.mjs": {
+      "line": 10064,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/mutation-baseline.json": {
+      "line": 10119,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    ".github/workflows/mutation-baseline.yml": {
+      "line": 10378,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "package.json": {
+      "line": 12093,
+      "versions": 2,
+      "chosen_annot": "scripts"
+    },
+    "docs/adr/0005-mutation-budget.md": {
+      "line": 10218,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/mutation-baseline-write.mjs": {
+      "line": 10272,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/mutation-baseline-diff.mjs": {
+      "line": 10329,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/15-mutation-baseline-review.md": {
+      "line": 10454,
+      "versions": 1,
+      "chosen_annot": "\u2014 completed"
+    },
+    "scripts/mutation-baseline-validate.mjs": {
+      "line": 10517,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/src/errors.ts": {
+      "line": 10548,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/copy/sweep.ts": {
+      "line": 10832,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/test/worker.test.ts": {
+      "line": 10897,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/worker-stall.test.ts": {
+      "line": 10999,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/sweep/guards.test.ts": {
+      "line": 11085,
+      "versions": 1,
+      "chosen_annot": "\u2014 red"
+    },
+    "packages/ui/test/worker-start-guard.test.ts": {
+      "line": 11148,
+      "versions": 1,
+      "chosen_annot": "\u2014 red"
+    },
+    "packages/engine/test/guardrail-clamp.test.ts": {
+      "line": 11285,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/regions/LimitEditor.tsx": {
+      "line": 11324,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/src/regions/LimitEditor.test.tsx": {
+      "line": 11403,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/guardrail-limit.integration.test.tsx": {
+      "line": 11497,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/sweep-failure.spec.ts": {
+      "line": 11536,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/helpers.ts": {
+      "line": 11640,
+      "versions": 1,
+      "chosen_annot": "\u2014 worker stubs added"
+    },
+    "packages/engine/test/worker-delay.test.ts": {
+      "line": 11731,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/sweep-wallclock.spec.ts": {
+      "line": 11772,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/fixtures/sweep.ts": {
+      "line": 11855,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/sweep-tone.spec.ts": {
+      "line": 11922,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "playwright.config.ts": {
+      "line": 11958,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    ".github/workflows/nightly.yml": {
+      "line": 12064,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/visual/stabilize.ts": {
+      "line": 12121,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/visual/sweep.visual.spec.ts": {
+      "line": 12149,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/visual/guardrail.visual.spec.ts": {
+      "line": 12226,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/16-visual-baselines.md": {
+      "line": 12310,
+      "versions": 2,
+      "chosen_annot": ""
+    },
+    ".size-limit.json": {
+      "line": 12365,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "lighthouserc.json": {
+      "line": 12396,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/engine/bench/sizing.bench.ts": {
+      "line": 12423,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/bench-budget.mjs": {
+      "line": 12441,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "docs/17-test-tags.md": {
+      "line": 12542,
+      "versions": 3,
+      "chosen_annot": ""
+    },
+    "docs/18-chart-visual-strategy.md": {
+      "line": 12623,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/visual/chart-signature.ts": {
+      "line": 12693,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "packages/ui/test/e2e/visual/chart.visual.spec.ts": {
+      "line": 12739,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    ".github/ISSUE_TEMPLATE/quarantine.yml": {
+      "line": 12857,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/quarantine-check.mjs": {
+      "line": 12903,
+      "versions": 1,
+      "chosen_annot": ""
+    },
+    "scripts/flaky-report.mjs": {
+      "line": 13009,
+      "versions": 1,
+      "chosen_annot": ""
+    }
+  }
+}

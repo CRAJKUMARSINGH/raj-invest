@@ -1,0 +1,28 @@
+### .github/pull_request_template.md 
+```markdown
+## What
+
+<!-- one paragraph -->
+
+## Why
+
+<!-- link the issue, or explain -->
+
+## Layer
+
+- [ ] engine (math) — tests added, decimal fixtures pinned
+- [ ] ui — keyboard path checked, axe clean
+- [ ] data / persistence — migration considered
+- [ ] docs / infra
+
+## Verification
+
+```bash
+pnpm check
+pnpm test:e2e --grep "<touched screen>"
+```
+
+## Screenshots
+
+<!-- ui changes only -->
+```

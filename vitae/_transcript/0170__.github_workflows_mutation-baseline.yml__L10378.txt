@@ -1,0 +1,44 @@
+### .github/workflows/mutation-baseline.yml 
+```yaml
+name: Refresh mutation baseline
+on:
+  schedule: [{ cron: "0 5 * * 1" }]
+  workflow_dispatch: {}
+
+permissions: { contents: write, pull-requests: write }
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run mutation
+        run: pnpm mutation
+        continue-on-error: true
+
+      - name: Write baseline
+        run: node scripts/mutation-baseline-write.mjs --force
+
+      - name: Build diff
+        id: diff
+        run: node scripts/mutation-baseline-diff.mjs >> "$GITHUB_OUTPUT_FILE"
+        env:
+          GITHUB_OUTPUT_FILE: ${{ github.workspace }}/diff.md
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/mutation-baseline
+          commit-message: "chore: refresh mutation baseline"
+          title: "chore: refresh mutation baseline"
+          labels: chore/mutation
+          body-path: ${{ github.workspace }}/diff.md
+          add-paths: |
+            packages/engine/mutation-baseline.json
+```

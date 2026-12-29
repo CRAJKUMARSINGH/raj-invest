@@ -1,0 +1,13 @@
+### package.json scripts
+```json
+{
+  "scripts": {
+    "fixture:hash": "node scripts/fixture-hash.mjs",
+    "fixture:check": "node scripts/fixture-hash.mjs --check",
+    "fixture:guard": "node scripts/fixture-guard.mjs",
+    "mutation": "stryker run --reporters json,clear-text,progress",
+    "mutation:budget": "node scripts/mutation-budget.mjs",
+    "verify": "pnpm typecheck && pnpm lint && pnpm lint:boundaries && pnpm lint:purity && pnpm fixture:check && pnpm test:engine && pnpm test:ui && pnpm size"
+  }
+}
+```

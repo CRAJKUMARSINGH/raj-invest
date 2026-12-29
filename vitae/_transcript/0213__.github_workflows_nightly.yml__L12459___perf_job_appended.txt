@@ -1,0 +1,58 @@
+### .github/workflows/nightly.yml — perf job appended
+```yaml
+  perf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9 }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+
+      - name: Size budget
+        id: size
+        run: pnpm size
+        continue-on-error: true
+
+      - name: Lighthouse budget
+        id: lh
+        run: pnpm lhci autorun
+        continue-on-error: true
+
+      - name: Engine bench budget
+        id: bench
+        run: node scripts/bench-budget.mjs
+        continue-on-error: true
+
+      - name: Open an issue on any breach
+        if: steps.size.outcome == 'failure' || steps.lh.outcome == 'failure' || steps.bench.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const failed = [
+              ['size', '${{ steps.size.outcome }}'],
+              ['lighthouse', '${{ steps.lh.outcome }}'],
+              ['bench', '${{ steps.bench.outcome }}'],
+            ].filter(([, o]) => o === 'failure').map(([n]) => n);
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `chore/perf: nightly budget breach (${failed.join(', ')})`,
+              labels: ['chore/perf', 'nightly'],
+              body: [
+                `Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+                '',
+                `Breached: ${failed.join(', ')}`,
+                '',
+                'Budgets are in `docs/08-performance-budgets.md`. A feature train does not open until this is green.',
+              ].join('\n'),
+            });
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: perf-report, path: '.lighthouseci', retention-days: 30 }
+```

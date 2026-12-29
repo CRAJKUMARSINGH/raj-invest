@@ -1,0 +1,12 @@
+### package.json scripts
+```json
+{
+  "scripts": {
+    "test:e2e": "playwright test --grep-invert @slow",
+    "test:e2e:slow": "playwright test --grep @slow --project=chromium",
+    "test:e2e:shard": "playwright test --shard",
+    "test:visual": "playwright test --grep @visual",
+    "e2e:report": "playwright merge-reports --reporter html ./blob-report"
+  }
+}
+```
